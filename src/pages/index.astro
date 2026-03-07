@@ -1,18 +1,124 @@
 ---
-// Halaman index (root) akan redirect ke custom admin login path yang dikonfigurasi di .env
 import Layout from '../layouts/Layout.astro';
-
-const envPath = import.meta.env.ADMIN_LOGIN_PATH || "auth/admin/login";
-const cleanPath = envPath.replace(/^\/+|\/+$/g, '');
+import { ModeToggle } from '../components/ModeToggle';
+import { Send, Zap, Shield, ShoppingBag, ArrowRight } from 'lucide-react';
 ---
-<Layout title="Redirecting...">
-  <meta http-equiv="refresh" content={`0;url=/${cleanPath}`} slot="head" />
-  
-  <div class="flex min-h-screen items-center justify-center bg-background text-foreground">
-    <div class="flex flex-col items-center gap-4">
-      <div class="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-      <p class="text-sm text-muted-foreground">Redirecting to secure login...</p>
-      <a href={`/${cleanPath}`} class="mt-2 text-xs text-primary underline">Click here if not redirected</a>
-    </div>
+
+<Layout title="Boost | Telegram Marketplace Bot">
+  <div class="relative min-h-screen w-full bg-background overflow-hidden font-sans selection:bg-primary/20 selection:text-primary">
+    
+    <!-- Ambient Background Effects -->
+    <div class="pointer-events-none absolute left-[10%] top-[-10%] h-[600px] w-[600px] rounded-full bg-primary/10 mix-blend-screen blur-[120px] opacity-70 animate-in fade-in duration-1000"></div>
+    <div class="pointer-events-none absolute right-[5%] bottom-[10%] h-[500px] w-[500px] rounded-full bg-chart-2/10 mix-blend-screen blur-[100px] opacity-70 animate-in fade-in duration-1000 delay-300"></div>
+
+    <!-- Header -->
+    <header class="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-8 h-24 flex items-center justify-between animate-in slide-in-from-top-8 fade-in duration-700">
+      <div class="flex items-center gap-3 group cursor-default">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-chart-2 flex items-center justify-center text-primary-foreground font-bold text-lg shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform duration-300">
+          B
+        </div>
+        <span class="text-xl font-bold text-foreground tracking-tight">Boost<span class="text-primary">.</span></span>
+      </div>
+      <div class="flex items-center gap-4">
+        <ModeToggle client:load />
+      </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-20 pb-32 flex flex-col items-center text-center">
+      
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/80 border border-border/50 text-secondary-foreground text-sm font-medium mb-8 animate-in slide-in-from-bottom-4 fade-in duration-700 delay-100 shadow-sm backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        Bot Telegram Generasi Baru
+      </div>
+
+      <!-- Heading -->
+      <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-foreground tracking-tight leading-[1.1] mb-8 max-w-4xl animate-in slide-in-from-bottom-8 fade-in duration-700 delay-200">
+        Pasar Digital dalam <br class="hidden sm:block" />
+        <span class="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">Genggaman Anda</span>
+      </h1>
+      
+      <!-- Subtitle -->
+      <p class="text-lg md:text-xl text-muted-foreground max-w-2xl mb-12 font-light leading-relaxed animate-in slide-in-from-bottom-8 fade-in duration-700 delay-300">
+        Selamat datang di Boost Marketplace. Kelola toko, lakukan transaksi, dan nikmati kemudahan berbelanja langsung dari aplikasi Telegram Anda dengan aman dan secepat kilat.
+      </p>
+
+      <!-- CTA Action -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in slide-in-from-bottom-8 fade-in duration-700 delay-500 w-full sm:w-auto">
+        <a 
+          href="https://t.me/BoostMarketplaceBot" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="group relative flex h-14 w-full sm:w-auto items-center justify-center gap-3 overflow-hidden rounded-2xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-xl shadow-primary/25 transition-all hover:scale-[1.02] hover:shadow-primary/40 active:scale-[0.98]"
+        >
+          <span class="relative z-10 flex items-center gap-2">
+            <Send className="h-5 w-5" />
+            Buka di Telegram
+          </span>
+          <div class="absolute inset-0 -z-10 translate-x-[-100%] bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-[100%]"></div>
+        </a>
+        
+        <a 
+          href="#features" 
+          class="flex h-14 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-secondary/80 px-8 text-base font-medium text-secondary-foreground backdrop-blur-sm transition-colors hover:bg-secondary border border-border/50"
+        >
+          Pelajari Lebih Lanjut
+        </a>
+      </div>
+
+      <!-- Feature Highlights (Glass Cards) -->
+      <div id="features" class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-32 w-full max-w-5xl animate-in fade-in duration-1000 delay-700 relative z-20">
+        
+        <!-- Feature 1 -->
+        <div class="flex flex-col items-center text-center p-8 rounded-3xl bg-card dark:bg-card/40 border border-border/60 hover:border-border/100 dark:border-white/5 backdrop-blur-xl shadow-lg shadow-black/[0.03] dark:shadow-none hover:-translate-y-2 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-chart-1/10 flex items-center justify-center text-chart-1 mb-6 group-hover:scale-110 transition-transform duration-300">
+            <Zap className="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-3">Super Cepat</h3>
+          <p class="text-sm text-muted-foreground leading-relaxed">
+            Transaksi instan dan respons bot tanpa jeda. Semua dalam hitungan detik.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="flex flex-col items-center text-center p-8 rounded-3xl bg-card dark:bg-card/40 border border-border/60 hover:border-border/100 dark:border-white/5 backdrop-blur-xl shadow-lg shadow-black/[0.03] dark:shadow-none hover:-translate-y-2 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-chart-2/10 flex items-center justify-center text-chart-2 mb-6 group-hover:scale-110 transition-transform duration-300">
+            <Shield className="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-3">Aman & Terpercaya</h3>
+          <p class="text-sm text-muted-foreground leading-relaxed">
+            Dilengkapi dengan sistem keamanan tercanggih untuk melindungi setiap transaksi.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="flex flex-col items-center text-center p-8 rounded-3xl bg-card dark:bg-card/40 border border-border/60 hover:border-border/100 dark:border-white/5 backdrop-blur-xl shadow-lg shadow-black/[0.03] dark:shadow-none hover:-translate-y-2 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+            <ShoppingBag className="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-3">Lengkap & Fleksibel</h3>
+          <p class="text-sm text-muted-foreground leading-relaxed">
+            Mulai dari PPOB hingga produk digital lainnya, semua tersedia di satu tempat.
+          </p>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-20 w-full border-t border-border/50 py-8 bg-background/50 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-muted-foreground">
+          &copy; {new Date().getFullYear()} Boost Marketplace. All rights reserved.
+        </p>
+        <div class="flex items-center gap-6 text-sm font-medium text-muted-foreground">
+          <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-primary transition-colors">Bantuan</a>
+        </div>
+      </div>
+    </footer>
+
   </div>
 </Layout>

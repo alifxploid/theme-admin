@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NexOne Dashboard</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Load Google Fonts (Poppins for modern rounded look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <!-- Configuration for Custom Colors and Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'dashboard-bg': '#f9f9f9', // Very light warm gray
+                        'coral-red': '#ff6b6b',
+                        'soft-blue': '#4d96ff',
+                        'soft-blue-light': '#eef6ff',
+                        'success-green': '#6bcb77',
+                        'success-green-light': '#eaf9ec',
+                        'charcoal': '#333333',
+                        'card-white': '#ffffff',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.05)',
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.02)',
+                        'button': '0 4px 14px rgba(255, 107, 107, 0.3)',
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS for specific layout tweaks and soft UI effects -->
+    <style data-purpose="layout">
+        body {
+            background-color: #fafafa;
+            color: #333;
+        }
+
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #ddd;
+            border-radius: 20px;
+        }
+
+        .nav-pill-active {
+            background-color: #ff6b6b;
+            color: white;
+            box-shadow: 0 4px 14px rgba(255, 107, 107, 0.25);
+        }
+
+        .sidebar-icon {
+            color: #a0a0a0;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-icon:hover,
+        .sidebar-icon.active {
+            color: #ff6b6b;
+        }
+
+        /* Soft card styling */
+        .soft-card {
+            background: white;
+            border-radius: 1.75rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .soft-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Dotted background for chart */
+        .chart-grid-bg {
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen flex p-4 gap-6">
+    <!-- BEGIN: Sidebar -->
+    <aside class="w-20 flex flex-col items-center justify-between py-4 sticky top-4 h-[calc(100vh-2rem)]"
+        data-purpose="sidebar-navigation">
+        <!-- Top: Logo & Main Nav -->
+        <div class="flex flex-col items-center gap-8 w-full">
+            <!-- Logo -->
+            <div
+                class="w-12 h-12 rounded-full bg-coral-red flex items-center justify-center text-white font-bold text-xl shadow-button cursor-pointer">
+                N
+            </div>
+            <!-- Navigation Icons -->
+            <nav class="flex flex-col gap-8 bg-white py-8 px-2 rounded-full shadow-soft w-14 items-center">
+                <a class="sidebar-icon active text-lg" href="#"><i class="fa-solid fa-table-columns"></i></a>
+                <a class="sidebar-icon text-lg" href="#"><i class="fa-solid fa-chart-pie"></i></a>
+                <a class="sidebar-icon text-lg" href="#"><i class="fa-solid fa-wallet"></i></a>
+                <a class="sidebar-icon text-lg" href="#"><i class="fa-solid fa-folder"></i></a>
+                <a class="sidebar-icon text-lg" href="#"><i class="fa-solid fa-share-nodes"></i></a>
+                <div class="w-8 h-[1px] bg-gray-200 my-1"></div>
+                <a class="sidebar-icon text-lg" href="#"><i class="fa-solid fa-gear"></i></a>
+            </nav>
+        </div>
+        <!-- Bottom: Logout & Dark Mode Toggle -->
+        <div class="flex flex-col items-center gap-4">
+            <!-- Dark/Light Toggle Mockup -->
+            <div class="flex flex-col gap-3 bg-white p-2 rounded-full shadow-soft">
+                <div
+                    class="w-8 h-8 rounded-full bg-coral-red/10 flex items-center justify-center text-coral-red text-xs">
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+                <div class="w-8 h-8 flex items-center justify-center text-gray-400 text-xs">
+                    <i class="fa-solid fa-moon"></i>
+                </div>
+            </div>
+            <!-- Logout -->
+            <button
+                class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-gray-400 hover:text-coral-red shadow-soft transition-colors">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </button>
+        </div>
+    </aside>
+    <!-- END: Sidebar -->
+    <!-- BEGIN: Main Content Area -->
+    <main class="flex-1 flex flex-col gap-8 overflow-y-auto pr-2 pb-4">
+        <!-- BEGIN: Header -->
+        <header class="flex flex-wrap items-center justify-between gap-4 py-2" data-purpose="top-navigation">
+            <!-- Nav Pills -->
+            <div class="bg-white rounded-full p-1.5 flex items-center shadow-sm">
+                <a class="nav-pill-active px-6 py-2 rounded-full text-sm font-medium transition-all"
+                    href="#">Overview</a>
+                <a class="px-6 py-2 text-gray-500 hover:text-gray-800 text-sm font-medium transition-all"
+                    href="#">Discover</a>
+                <a class="px-6 py-2 text-gray-500 hover:text-gray-800 text-sm font-medium transition-all"
+                    href="#">Portfolio</a>
+                <a class="px-6 py-2 text-gray-500 hover:text-gray-800 text-sm font-medium transition-all"
+                    href="#">Team</a>
+            </div>
+            <!-- Right Side Actions & Profile -->
+            <div class="flex items-center gap-6 bg-white px-4 py-2 rounded-full shadow-sm">
+                <button class="text-gray-400 hover:text-charcoal"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="text-gray-400 hover:text-charcoal relative">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="absolute top-0 right-0 w-2 h-2 bg-coral-red rounded-full border-2 border-white"></span>
+                </button>
+                <div class="h-6 w-[1px] bg-gray-200"></div>
+                <div class="flex items-center gap-3">
+                    <img alt="User Avatar" class="w-10 h-10 rounded-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqv5VpOghraeZgKhUjL2PE4fyxkhL1OdFZE58g-QShAJ4_Fcv-WsRDqtxOYzOgfOebU7cp5RCQJHfYRIMgTIMm1o9qTA_SOJYx9iVC2FKVVnRWtUORoG4GJGfQZ-AGQuhXRo5TPgnGJ7fCSMX0rgjR6a7qozbH2FnpZF_i2RIs1ARI__ZYYzWXfN0gAGc4pa2VRciLr7iTpJlpw_0CaXKgEYtDOa1aZezRZDna5BULIAcRR2dRbBIZaC9I6yZKPbPatabd3xQ6fKQ" />
+                    <div class="hidden md:block">
+                        <h4 class="text-sm font-bold text-charcoal leading-tight">NexOne Innovator</h4>
+                        <p class="text-[10px] text-coral-red font-semibold tracking-wider">PLATINUM MEMBER</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- END: Header -->
+        <!-- BEGIN: Hero Section -->
+        <section class="mt-2" data-purpose="welcome-message">
+            <h1 class="text-4xl font-bold text-charcoal mb-2">
+                Good day, <span class="text-coral-red">NexOne Innovator!</span>
+            </h1>
+            <p class="text-gray-400 font-light text-lg">
+                Ready to discover new creative milestones and scale your vision today?
+            </p>
+        </section>
+        <!-- END: Hero Section -->
+        <!-- BEGIN: Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Column: Financial Stats -->
+            <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: Saldo PPOB -->
+                <div class="soft-card p-6 flex flex-col justify-between h-40">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-gray-600 font-medium">Saldo PPOB</h3>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-charcoal mb-2">Rp 15,250,000</div>
+                        <div
+                            class="inline-flex items-center gap-1 bg-success-green-light text-success-green px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fa-solid fa-arrow-trend-up"></i> +5%
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2: Social Earnings -->
+                <div class="soft-card p-6 flex flex-col justify-between h-40">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-gray-600 font-medium">Social Earnings</h3>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-charcoal mb-2">Rp 8,500,000</div>
+                        <div
+                            class="inline-flex items-center gap-1 bg-success-green-light text-success-green px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fa-solid fa-arrow-trend-up"></i> +10%
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3: Total Withdraw -->
+                <div class="soft-card p-6 flex flex-col justify-center h-40 relative overflow-hidden">
+                    <!-- Background Decoration -->
+                    <div class="absolute top-4 right-4 text-gray-50 opacity-10 text-8xl pointer-events-none">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-coral-red mb-3">
+                        <i class="fa-solid fa-arrow-down text-lg"></i>
+                    </div>
+                    <h3 class="text-gray-500 text-sm font-medium mb-1">Total Withdraw</h3>
+                    <div class="text-3xl font-bold text-charcoal">Rp 2,300,000</div>
+                </div>
+                <!-- Card 4: Total Pendapatan -->
+                <div class="soft-card p-6 flex flex-col justify-center h-40 relative overflow-hidden">
+                    <!-- Background Decoration -->
+                    <div class="absolute top-4 right-4 text-gray-50 opacity-10 text-8xl pointer-events-none">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                    <div
+                        class="w-12 h-12 rounded-xl bg-soft-blue-light flex items-center justify-center text-soft-blue mb-3">
+                        <i class="fa-solid fa-money-bill text-lg"></i>
+                    </div>
+                    <h3 class="text-gray-500 text-sm font-medium mb-1">Total Pendapatan</h3>
+                    <div class="text-3xl font-bold text-charcoal">Rp 23,750,000</div>
+                </div>
+            </div>
+            <!-- Right Column: Financial Pulse Chart -->
+            <div class="soft-card p-6 lg:col-span-1 lg:row-span-2 flex flex-col">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-charcoal">Financial Pulse</h3>
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-1">Efficiency Report 2026</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs">
+                        <div class="flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-coral-red"></span>
+                            <span class="text-gray-500">PPOB</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-soft-blue"></span>
+                            <span class="text-gray-500">Earnings</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chart Visualization (CSS Only Representation) -->
+                <div class="flex-1 flex items-end justify-between px-2 gap-2 h-64 mt-4 chart-grid-bg"
+                    data-purpose="bar-chart">
+                    <!-- JAN -->
+                    <div class="flex flex-col items-center gap-2 group w-full h-full justify-end">
+                        <div class="flex gap-1.5 items-end h-full w-full justify-center">
+                            <div
+                                class="w-2.5 bg-coral-red rounded-t-[10px] h-[35%] opacity-90 group-hover:opacity-100 transition-all">
+                            </div>
+                            <div
+                                class="w-2.5 bg-soft-blue rounded-t-[10px] h-[45%] opacity-90 group-hover:opacity-100 transition-all">
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-gray-400 font-medium mt-1">JAN</span>
+                    </div>
+                    <!-- FEB -->
+                    <div class="flex flex-col items-center gap-2 group w-full h-full justify-end">
+                        <div class="flex gap-1.5 items-end h-full w-full justify-center">
+                            <div
+                                class="w-2.5 bg-coral-red rounded-t-[10px] h-[45%] opacity-90 group-hover:opacity-100 transition-all">
+                            </div>
+                            <div
+                                class="w-2.5 bg-soft-blue rounded-t-[10px] h-[55%] opacity-90 group-hover:opacity-100 transition-all">
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-gray-400 font-medium mt-1">FEB</span>
+                    </div>
+                    <!-- MAR -->
+                    <div class="flex flex-col items-center gap-2 group w-full h-full justify-end">
+                        <div class="flex gap-1.5 items-end h-full w-full justify-center">
+                            <div
+                                class="w-2.5 bg-coral-red rounded-t-[10px] h-[58%] opacity-90 group-hover:opacity-100 transition-all">
+                            </div>
+                            <div
+                                class="w-2.5 bg-soft-blue rounded-t-[10px] h-[70%] opacity-90 group-hover:opacity-100 transition-all">
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-gray-400 font-medium mt-1">MAR</span>
+                    </div>
+                    <!-- APR -->
+                    <div class="flex flex-col items-center gap-2 group w-full h-full justify-end">
+                        <div class="flex gap-1.5 items-end h-full w-full justify-center">
+                            <div
+                                class="w-2.5 bg-coral-red rounded-t-[10px] h-[72%] opacity-90 group-hover:opacity-100 transition-all">
+                            </div>
+                            <div
+                                class="w-2.5 bg-soft-blue rounded-t-[10px] h-[85%] opacity-90 group-hover:opacity-100 transition-all">
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-gray-400 font-medium mt-1">APR</span>
+                    </div>
+                    <!-- MAY -->
+                    <div class="flex flex-col items-center gap-2 group w-full h-full justify-end">
+                        <div class="flex gap-1.5 items-end h-full w-full justify-center">
+                            <div
+                                class="w-2.5 bg-coral-red rounded-t-[10px] h-[85%] opacity-90 group-hover:opacity-100 transition-all">
+                            </div>
+                            <div
+                                class="w-2.5 bg-soft-blue rounded-t-[10px] h-[95%] opacity-90 group-hover:opacity-100 transition-all">
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-gray-400 font-medium mt-1">MAY</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END: Dashboard Grid -->
+        <!-- BEGIN: Bottom Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Quick Action Center -->
+            <div class="soft-card p-6 lg:col-span-1">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-charcoal">Quick Action Center</h3>
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-1">Frequently Used</p>
+                    </div>
+                    <i class="fa-solid fa-bolt text-soft-blue text-sm"></i>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Button 1 -->
+                    <button
+                        class="flex flex-col items-center justify-center p-4 rounded-2xl border border-gray-50 hover:bg-gray-50 transition-colors group">
+                        <div
+                            class="w-12 h-12 rounded-full bg-red-50 text-coral-red flex items-center justify-center mb-2 shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-charcoal text-center leading-tight">Launch<br />Initiative</span>
+                    </button>
+                    <!-- Button 2 -->
+                    <button
+                        class="flex flex-col items-center justify-center p-4 rounded-2xl border border-gray-50 hover:bg-gray-50 transition-colors group">
+                        <div
+                            class="w-12 h-12 rounded-full bg-soft-blue-light text-soft-blue flex items-center justify-center mb-2 shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-chart-simple"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-charcoal text-center leading-tight">Generate<br />Report</span>
+                    </button>
+                    <!-- Button 3 -->
+                    <button
+                        class="flex flex-col items-center justify-center p-4 rounded-2xl border border-gray-50 hover:bg-gray-50 transition-colors group">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-charcoal text-center leading-tight">Add<br />Member</span>
+                    </button>
+                    <!-- Button 4 -->
+                    <button
+                        class="flex flex-col items-center justify-center p-4 rounded-2xl border border-gray-50 hover:bg-gray-50 transition-colors group">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-download"></i>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-charcoal text-center leading-tight">Export<br />Data</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Activity Table -->
+            <div class="soft-card p-6 lg:col-span-2 overflow-x-auto">
+                <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                    <h3 class="text-xl font-bold text-charcoal">Riwayat Aktivitas</h3>
+                    <!-- Toggle Switch -->
+                    <div class="flex items-center gap-3 bg-gray-100 rounded-full p-1 text-xs font-medium">
+                        <span class="px-3 py-1 text-gray-500">Aktivitas PPOB</span>
+                        <div class="w-10 h-5 bg-white rounded-full relative shadow-sm cursor-pointer">
+                            <div class="absolute left-1 top-1 bg-coral-red w-3 h-3 rounded-full"></div>
+                        </div>
+                        <span class="px-3 py-1 text-gray-400">Aktivitas Earnings</span>
+                    </div>
+                </div>
+                <table class="w-full min-w-[600px] text-left border-collapse">
+                    <thead>
+                        <tr class="text-[10px] text-gray-400 uppercase tracking-wider border-b border-gray-100">
+                            <th class="pb-3 pl-4 w-10"></th>
+                            <th class="pb-3 font-medium">ID Transaksi</th>
+                            <th class="pb-3 font-medium">Deskripsi</th>
+                            <th class="pb-3 font-medium">Jumlah</th>
+                            <th class="pb-3 font-medium">Status</th>
+                            <th class="pb-3 font-medium text-right">Tanggal</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <!-- Row 1 -->
+                        <tr class="group hover:bg-gray-50 transition-colors">
+                            <td class="py-4 pl-4">
+                                <input class="rounded border-gray-300 text-coral-red focus:ring-coral-red/30"
+                                    type="checkbox" />
+                            </td>
+                            <td class="py-4 font-semibold text-charcoal">#NX-9982</td>
+                            <td class="py-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-soft-blue-light text-soft-blue flex items-center justify-center text-xs">
+                                        <i class="fa-solid fa-earth-americas"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-charcoal">Brand Refresh</div>
+                                        <div class="text-[10px] text-gray-400">Marketing</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 font-bold text-charcoal">$12,400</td>
+                            <td class="py-4">
+                                <span
+                                    class="px-3 py-1 rounded-full text-[10px] font-bold bg-soft-blue-light text-soft-blue">
+                                    <span class="inline-block w-1.5 h-1.5 bg-soft-blue rounded-full mr-1"></span> ACTIVE
+                                </span>
+                            </td>
+                            <td class="py-4 text-right text-gray-400 text-xs font-medium">2H AGO</td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr class="group hover:bg-gray-50 transition-colors">
+                            <td class="py-4 pl-4">
+                                <input class="rounded border-gray-300 text-coral-red focus:ring-coral-red/30"
+                                    type="checkbox" />
+                            </td>
+                            <td class="py-4 font-semibold text-charcoal">#NX-9978</td>
+                            <td class="py-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-red-50 text-coral-red flex items-center justify-center text-xs">
+                                        <i class="fa-solid fa-server"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-charcoal">Cloud Migration</div>
+                                        <div class="text-[10px] text-gray-400">Infrastructure</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 font-bold text-charcoal">$45,000</td>
+                            <td class="py-4">
+                                <span class="px-3 py-1 rounded-full text-[10px] font-bold bg-red-50 text-coral-red">
+                                    <span class="inline-block w-1.5 h-1.5 bg-coral-red rounded-full mr-1"></span>
+                                    PENDING
+                                </span>
+                            </td>
+                            <td class="py-4 text-right text-gray-400 text-xs font-medium">5H AGO</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- END: Bottom Section -->
+    </main>
+    <!-- END: Main Content Area -->
+</body>
+
+</html>

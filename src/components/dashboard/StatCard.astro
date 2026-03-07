@@ -1,0 +1,56 @@
+---
+interface Props {
+  title: string;
+  value: string;
+  trend: string;
+  trendType: "up" | "down";
+  iconName: "wallet" | "money" | "arrowDown" | "activity";
+  colorClass?: string;
+}
+
+const { title, value, trend, trendType, iconName, colorClass = "text-primary" } = Astro.props;
+
+// Helper icons mapping using inline SVG for simplicity or Lucide classes if preferred
+// But using raw SVG for exact match with theme-admin
+const icons = {
+  wallet: `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>`,
+  money: `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>`,
+  arrowDown: `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>`,
+  activity: `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`
+};
+
+const iconSvg = icons[iconName];
+
+const trendColor = trendType === "up" ? "text-chart-1 bg-chart-1/10" : "text-destructive bg-destructive/10";
+---
+
+<div
+  class="bg-card rounded-[1.75rem] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:-translate-y-1 transition-transform duration-200 flex flex-col justify-between h-40 relative overflow-hidden group"
+>
+  <!-- Background Decoration Icon (large, faded) -->
+  <div class="absolute -right-4 -bottom-4 text-foreground opacity-[0.03] scale-150 pointer-events-none transition-transform duration-500 group-hover:scale-[1.7]">
+    <Fragment set:html={iconSvg.replace('h-6 w-6', 'h-24 w-24 stroke-1')} />
+  </div>
+
+  <div class="flex justify-between items-start relative z-10">
+    <div class={`w-12 h-12 rounded-xl flex items-center justify-center ${colorClass} bg-current/10 mb-3`}>
+       <Fragment set:html={iconSvg} />
+    </div>
+    
+    {trend && (
+      <div class={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold ${trendColor}`}>
+        {trendType === "up" ? (
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        ) : (
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+        )}
+        {trend}
+      </div>
+    )}
+  </div>
+  
+  <div class="relative z-10">
+    <h3 class="text-muted-foreground text-sm font-medium mb-1">{title}</h3>
+    <div class="text-3xl font-bold text-foreground">{value}</div>
+  </div>
+</div>

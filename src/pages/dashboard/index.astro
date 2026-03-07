@@ -1,0 +1,87 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro";
+import Header from "../../components/dashboard/Header.astro";
+import StatCard from "../../components/dashboard/StatCard.astro";
+import FinancialChart from "../../components/dashboard/FinancialChart.astro";
+import QuickActions from "../../components/dashboard/QuickActions.astro";
+import ActivityTable from "../../components/dashboard/ActivityTable.astro";
+---
+
+<DashboardLayout title="Dashboard | Boost Admin">
+  <div class="max-w-7xl mx-auto flex flex-col gap-6 lg:gap-8 pb-10">
+    
+    <!-- Top Navigation / Header -->
+    <Header />
+
+    <!-- Hero Section -->
+    <section class="mt-2" aria-labelledby="welcome-heading">
+      <h1 id="welcome-heading" class="text-3xl sm:text-4xl font-bold text-foreground mb-2">
+        Good day, <span class="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">NexOne Innovator!</span>
+      </h1>
+      <p class="text-muted-foreground font-light text-base sm:text-lg max-w-2xl">
+        Ready to discover new creative milestones and scale your vision today?
+      </p>
+    </section>
+
+    <!-- Top Dashboard Grid (Stats + Chart) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-2">
+      <!-- Left Column: Financial Stats -->
+      <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <StatCard
+          title="Saldo PPOB"
+          value="Rp 15,250,000"
+          trend="+5%"
+          trendType="up"
+          colorClass="text-chart-1"
+          iconName="wallet"
+        />
+        
+        <StatCard
+          title="Social Earnings"
+          value="Rp 8,500,000"
+          trend="+10%"
+          trendType="up"
+          colorClass="text-chart-1"
+          iconName="activity"
+        />
+        
+        <StatCard
+          title="Total Withdraw"
+          value="Rp 2,300,000"
+          trend=""
+          trendType="down"
+          colorClass="text-destructive"
+          iconName="arrowDown"
+        />
+        
+        <StatCard
+          title="Total Pendapatan"
+          value="Rp 23,750,000"
+          trend=""
+          trendType="up"
+          colorClass="text-chart-2"
+          iconName="money"
+        />
+      </div>
+
+      <!-- Right Column: Chart -->
+      <div class="lg:col-span-1 lg:row-span-2 h-full min-h-[350px]">
+        <FinancialChart />
+      </div>
+    </div>
+
+    <!-- Bottom Dashboard Grid (Quick Actions + Activity Table) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Quick Action Center -->
+      <div class="lg:col-span-1">
+        <QuickActions />
+      </div>
+
+      <!-- Activity Table -->
+      <div class="lg:col-span-2">
+        <ActivityTable />
+      </div>
+    </div>
+    
+  </div>
+</DashboardLayout>

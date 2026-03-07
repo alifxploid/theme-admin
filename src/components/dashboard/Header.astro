@@ -1,0 +1,94 @@
+---
+interface Props {
+  activeTab?: string;
+}
+
+const { activeTab = "Overview" } = Astro.props;
+
+const tabs = ["Overview", "Discover", "Portfolio", "Team"];
+---
+
+<header class="flex flex-wrap items-center justify-end md:justify-between gap-4 py-2">
+  <!-- Nav Pills -->
+  <div
+    class="bg-card rounded-full p-1.5 hidden md:flex items-center shadow-sm overflow-x-auto max-w-full scrollbar-none"
+  >
+    {
+      tabs.map((tab) => (
+        <a
+          href={`#${tab.toLowerCase()}`}
+          class={`whitespace-nowrap px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+            activeTab === tab
+              ? "bg-primary text-primary-foreground shadow-md shadow-primary/30"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          {tab}
+        </a>
+      ))
+    }
+  </div>
+
+  <!-- Right Side: Actions + Avatar -->
+  <div
+    class="flex items-center gap-6 bg-card px-4 py-2 rounded-full shadow-sm"
+  >
+    <!-- Search -->
+    <button
+      class="text-muted-foreground hover:text-foreground transition-colors"
+      aria-label="Search"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        ><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg
+      >
+    </button>
+
+    <!-- Notification Bell -->
+    <button
+      class="relative text-muted-foreground hover:text-foreground transition-colors"
+      aria-label="Notifications"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        ><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path
+          d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg
+      >
+      <span
+        class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-primary rounded-full border-2 border-card"
+      ></span>
+    </button>
+
+    <!-- Divider -->
+    <div class="h-5 w-px bg-border hidden sm:block"></div>
+
+    <!-- Admin Profile -->
+    <div class="flex items-center gap-2.5">
+      <div
+        class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-chart-2 flex items-center justify-center text-primary-foreground text-xs font-bold shrink-0"
+      >
+        A
+      </div>
+      <div class="hidden md:block">
+        <p class="text-sm font-semibold text-foreground leading-tight">Admin</p>
+        <p class="text-[10px] text-primary font-semibold tracking-wider uppercase">
+          Super Admin
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
