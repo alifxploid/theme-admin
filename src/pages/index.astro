@@ -1,11 +1,18 @@
 ---
-import Welcome from '../components/Welcome.astro';
+// Halaman index (root) akan redirect ke custom admin login path yang dikonfigurasi di .env
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const envPath = import.meta.env.ADMIN_LOGIN_PATH || "auth/admin/login";
+const cleanPath = envPath.replace(/^\/+|\/+$/g, '');
 ---
-
-<Layout>
-	<Welcome />
+<Layout title="Redirecting...">
+  <meta http-equiv="refresh" content={`0;url=/${cleanPath}`} slot="head" />
+  
+  <div class="flex min-h-screen items-center justify-center bg-background text-foreground">
+    <div class="flex flex-col items-center gap-4">
+      <div class="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      <p class="text-sm text-muted-foreground">Redirecting to secure login...</p>
+      <a href={`/${cleanPath}`} class="mt-2 text-xs text-primary underline">Click here if not redirected</a>
+    </div>
+  </div>
 </Layout>
