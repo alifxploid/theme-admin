@@ -4,10 +4,10 @@ import Header from "../../components/dashboard/Header.astro";
 import StatCard from "../../components/dashboard/StatCard.astro";
 import FinancialChart from "../../components/dashboard/FinancialChart.astro";
 import QuickActions from "../../components/dashboard/QuickActions.astro";
-import ActivityTable from "../../components/dashboard/ActivityTable.astro";
+import { ActivityTable } from "../../components/dashboard/ActivityTable.tsx";
 ---
 
-<DashboardLayout title="Dashboard | Boost Admin">
+<DashboardLayout title="Admin Dashboard | Boost">
   <div class="max-w-7xl mx-auto flex flex-col gap-6 lg:gap-8 pb-10">
     
     <!-- Top Navigation / Header -->
@@ -16,10 +16,10 @@ import ActivityTable from "../../components/dashboard/ActivityTable.astro";
     <!-- Hero Section -->
     <section class="mt-2" aria-labelledby="welcome-heading">
       <h1 id="welcome-heading" class="text-3xl sm:text-4xl font-bold text-foreground mb-2">
-        Good day, <span class="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">NexOne Innovator!</span>
+        Selamat datang, <span class="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">Admin!</span>
       </h1>
       <p class="text-muted-foreground font-light text-base sm:text-lg max-w-2xl">
-        Ready to discover new creative milestones and scale your vision today?
+        Pantau performa marketplace, transaksi Advertiser & Publisher secara real-time.
       </p>
     </section>
 
@@ -28,26 +28,26 @@ import ActivityTable from "../../components/dashboard/ActivityTable.astro";
       <!-- Left Column: Financial Stats -->
       <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
         <StatCard
-          title="Saldo PPOB"
-          value="Rp 15,250,000"
+          title="Total Keuntungan (Fee)"
+          value="Rp 8,500,000"
+          trend="+15%"
+          trendType="up"
+          colorClass="text-chart-2"
+          iconName="money"
+        />
+        
+        <StatCard
+          title="Total Top-Up Advertiser"
+          value="Rp 24,000,000"
           trend="+5%"
           trendType="up"
-          colorClass="text-chart-1"
+          colorClass="text-primary"
           iconName="wallet"
         />
         
         <StatCard
-          title="Social Earnings"
-          value="Rp 8,500,000"
-          trend="+10%"
-          trendType="up"
-          colorClass="text-chart-1"
-          iconName="activity"
-        />
-        
-        <StatCard
-          title="Total Withdraw"
-          value="Rp 2,300,000"
+          title="Penarikan Berhasil"
+          value="Rp 12,350,000"
           trend=""
           trendType="down"
           colorClass="text-destructive"
@@ -55,12 +55,12 @@ import ActivityTable from "../../components/dashboard/ActivityTable.astro";
         />
         
         <StatCard
-          title="Total Pendapatan"
-          value="Rp 23,750,000"
-          trend=""
+          title="Total User Aktif"
+          value="1,245 User"
+          trend="+12%"
           trendType="up"
-          colorClass="text-chart-2"
-          iconName="money"
+          colorClass="text-chart-1"
+          iconName="activity"
         />
       </div>
 
@@ -79,7 +79,7 @@ import ActivityTable from "../../components/dashboard/ActivityTable.astro";
 
       <!-- Activity Table -->
       <div class="lg:col-span-2">
-        <ActivityTable />
+        <ActivityTable client:load />
       </div>
     </div>
     

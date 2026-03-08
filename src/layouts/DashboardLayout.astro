@@ -1,6 +1,7 @@
 ---
 import Layout from "./Layout.astro";
 import Sidebar from "../components/dashboard/Sidebar.astro";
+import MobileBottomNav from "../components/dashboard/MobileBottomNav.astro";
 
 interface Props {
   title?: string;
@@ -18,13 +19,16 @@ const { title = "Dashboard | Boost Admin" } = Astro.props;
   ></div>
 
   <!-- Wrapper matching theme-admin.html body layout -->
-  <div class="flex-1 flex p-4 gap-6 bg-background items-start">
-    <!-- Sidebar -->
+  <div class="flex-1 flex md:p-4 md:gap-6 bg-background items-start h-screen overflow-hidden">
+    <!-- Desktop Sidebar -->
     <Sidebar />
 
     <!-- Main content -->
-    <main class="flex-1 flex flex-col gap-8 overflow-y-auto pr-2 pb-20 lg:pb-4 h-[calc(100vh-2rem)]">
+    <main class="flex-1 flex flex-col gap-6 overflow-y-auto w-full h-full pb-24 md:pb-4 md:pr-2 px-4 md:px-0">
       <slot />
     </main>
+
+    <!-- App-like Bottom Nav for Mobile -->
+    <MobileBottomNav />
   </div>
 </Layout>

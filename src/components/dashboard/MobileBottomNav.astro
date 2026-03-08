@@ -1,0 +1,92 @@
+---
+import { 
+  Home, 
+  BarChart2, 
+  CreditCard, 
+  Megaphone, 
+  Users, 
+  Settings 
+} from "lucide-react";
+
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { href: "/dashboard", icon: Home, label: "Beranda" },
+  { href: "/dashboard/campaigns", icon: Megaphone, label: "Campaign" },
+  { href: "/dashboard/finance", icon: CreditCard, label: "Keuangan" },
+  { href: "/dashboard/users", icon: Users, label: "Pengguna" },
+  { href: "/dashboard/settings", icon: Settings, label: "Pengaturan" }
+];
+---
+
+<nav
+  id="mobile-bottom-nav"
+  class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-2xl border-t border-border/50 flex items-center justify-around px-2 pt-2 shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.05)] dark:shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.3)] pb-safe transition-transform duration-300 ease-in-out translate-y-0"
+  aria-label="Mobile navigation"
+>
+  {
+    navItems.map((item) => {
+      const isActive = currentPath === item.href;
+      const Icon = item.icon;
+      return (
+        <a 
+          href={item.href} 
+          class="relative flex flex-1 flex-col items-center justify-center gap-1 group py-1"
+          aria-label={item.label}
+        >
+          <div class={`flex items-center justify-center w-14 h-8 rounded-full transition-all duration-300 ${
+            isActive 
+              ? 'bg-primary/15 text-primary scale-110 shadow-sm' 
+              : 'text-muted-foreground group-hover:bg-muted group-hover:text-foreground'
+          }`}>
+            <Icon className="w-[1.125rem] h-[1.125rem]" strokeWidth={isActive ? 2.5 : 2} />
+          </div>
+          <span class={`text-[10px] font-medium tracking-wide transition-colors duration-300 ${
+            isActive ? 'text-primary font-bold' : 'text-muted-foreground'
+          }`}>
+            {item.label}
+          </span>
+        </a>
+      );
+    })
+  }
+</nav>
+
+<style>
+  /* Safe env for iOS PWA bottom notch */
+  .pb-safe {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  }
+</style>
+
+<script>
+  let lastScrollTop = 0;
+  const bottomNav = document.getElementById('mobile-bottom-nav');
+  const scrollThreshold = 10; // Minimum scroll amount to trigger hide/show
+
+  window.addEventListener('scroll', () => {
+    if (!bottomNav) return;
+    
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    // Ignore bounce scrolling at the top
+    if (scrollTop <= 0) {
+      bottomNav.style.transform = 'translateY(0)';
+      return;
+    }
+    
+    if (Math.abs(scrollTop - lastScrollTop) <= scrollThreshold) {
+      return;
+    }
+
+    if (scrollTop > lastScrollTop) {
+      // Scrolling DOWN - Hide Nav (translate down by 150% to clear safe area)
+      bottomNav.style.transform = 'translateY(150%)';
+    } else {
+      // Scrolling UP - Show Nav
+      bottomNav.style.transform = 'translateY(0)';
+    }
+    
+    lastScrollTop = scrollTop;
+  }, { passive: true });
+</script>
