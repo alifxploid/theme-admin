@@ -1,11 +1,19 @@
-<div class="bg-card rounded-[1.75rem] p-4 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.05)] w-full overflow-hidden transition-transform duration-200 hover:-translate-y-1">
-  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-    <div>
+<div
+  class="bg-card rounded-3xl p-4 sm:p-6 shadow-soft w-full overflow-hidden border border-border/50"
+>
+  <div
+    class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6"
+  >
+    <div class="flex flex-col gap-1">
       <h2 class="text-xl font-bold text-foreground">Laporan & Analisis</h2>
-      <p class="text-sm text-muted-foreground">Tinjauan komprehensif metrik performa aplikasi.</p>
+      <p class="text-sm text-muted-foreground">
+        Tinjauan komprehensif metrik performa aplikasi.
+      </p>
     </div>
     <div class="flex items-center gap-2">
-      <button class="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors">
+      <button
+        class="bg-foreground text-background px-4 py-2 rounded-full text-sm font-bold shadow-sm transition-opacity hover:opacity-90"
+      >
         Unduh Laporan
       </button>
     </div>
@@ -14,18 +22,29 @@
   <div class="flex flex-col gap-6 mt-4">
     <!-- Chart Placeholder 1 -->
     <div class="flex flex-col h-full">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-lg font-bold text-foreground">Pertumbuhan Pengguna</h3>
-        <select class="bg-background border border-border/50 text-sm rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-primary/50 text-muted-foreground">
+      <div
+        class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0 mb-4"
+      >
+        <h3 class="text-lg font-bold text-foreground">Grafik Pertumbuhan</h3>
+        <select
+          class="bg-muted/30 border border-border/50 text-sm font-medium rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50 text-foreground transition-all"
+        >
           <option>Bulan Ini</option>
           <option>Bulan Lalu</option>
           <option>Tahun Ini</option>
         </select>
       </div>
-      <div class="flex-1 min-h-[16rem] w-full bg-muted/20 rounded-2xl flex items-center justify-center border border-dashed border-border/50">
-        <p class="text-sm font-medium text-muted-foreground flex flex-col items-center gap-2 text-center p-4">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-          Data Visualisasi (Integrasikan Chart.js/Recharts disini)
+      <div
+        class="flex-1 min-h-[16rem] w-full bg-muted/20 rounded-2xl flex items-center justify-center border border-dashed border-border/50"
+      >
+        <p
+          class="text-sm font-medium text-muted-foreground flex flex-col items-center gap-2 text-center p-4"
+        >
+          <span
+            class="material-icons-round text-[32px] text-muted-foreground/60"
+            >show_chart</span
+          >
+          Data Visualisasi Akan Tampil Disini
         </p>
       </div>
     </div>
@@ -34,13 +53,23 @@
     <div class="flex flex-col h-full">
       <div class="flex justify-between items-center mb-4">
         <h3 class="text-lg font-bold text-foreground">Distribusi Campaign</h3>
-        <button class="text-muted-foreground hover:text-primary transition-colors p-1" title="Unduh CSV">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <button
+          class="text-muted-foreground hover:text-primary transition-colors p-1"
+          title="Unduh CSV"
+        >
+          <span class="material-icons-round text-[20px]">file_download</span>
         </button>
       </div>
-      <div class="flex-1 min-h-[16rem] w-full bg-muted/20 rounded-2xl flex items-center justify-center border border-dashed border-border/50">
-        <p class="text-sm font-medium text-muted-foreground flex flex-col items-center gap-2 text-center p-4">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+      <div
+        class="flex-1 min-h-[16rem] w-full bg-muted/20 rounded-2xl flex items-center justify-center border border-dashed border-border/50"
+      >
+        <p
+          class="text-sm font-medium text-muted-foreground flex flex-col items-center gap-2 text-center p-4"
+        >
+          <span
+            class="material-icons-round text-[32px] text-muted-foreground/60"
+            >pie_chart</span
+          >
           Distribusi per Platform
         </p>
       </div>

@@ -1,25 +1,63 @@
 ---
 import DashboardLayout from "../../../layouts/DashboardLayout.astro";
-import Header from "../../../components/dashboard/Header.astro";
 import StatCard from "../../../components/dashboard/StatCard.astro";
 import FinancialChart from "../../../components/dashboard/FinancialChart.astro";
 import QuickActions from "../../../components/dashboard/QuickActions.astro";
 import ReportsView from "../../../components/dashboard/reports/ReportsView.astro";
+import db from "../../../lib/db";
+
+// Fetch Stats for Reports
+const todayStr = new Date().toISOString().split("T")[0];
+
+// Total Jobs Claimed (as proxy for clicks/actions)
+const jobClaimsRow = await db("job_claims")
+  .count<{ count: number }>("id as count")
+  .first();
+const totalClicks = Number(jobClaimsRow?.count || 0);
+
+// Total users
+const usersRow = await db("users")
+  .where({ is_active: true })
+  .count<{ count: number }>("id as count")
+  .first();
+const activeUsers = Number(usersRow?.count || 0);
+
+// Completed Campaigns ratio as conversion
+const totalCampaignsRow = await db("campaigns")
+  .count<{ count: number }>("id as count")
+  .first();
+const completedCampaignsRow = await db("campaigns")
+  .where({ status: "completed" })
+  .count<{ count: number }>("id as count")
+  .first();
+const totalCamps = Number(totalCampaignsRow?.count || 0);
+const completedCamps = Number(completedCampaignsRow?.count || 0);
+const conversionRate =
+  totalCamps > 0 ? ((completedCamps / totalCamps) * 100).toFixed(1) : "0.0";
+
+const formatNumber = (num: number) => {
+  return new Intl.NumberFormat("id-ID").format(num);
+};
 ---
 
 <DashboardLayout title="Laporan & Analitik | Boost Admin">
   <div class="max-w-7xl mx-auto flex flex-col gap-6 lg:gap-8 pb-10">
-    
-    <!-- Top Navigation / Header -->
-    <Header />
-
     <!-- Hero Section -->
     <section class="mt-2" aria-labelledby="welcome-heading">
-      <h1 id="welcome-heading" class="text-3xl sm:text-4xl font-bold text-foreground mb-2">
-        Laporan & <span class="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">Analitik</span>
+      <h1
+        id="welcome-heading"
+        class="text-3xl sm:text-4xl font-bold text-foreground mb-2"
+      >
+        Laporan & <span
+          class="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent"
+          >Analitik</span
+        >
       </h1>
-      <p class="text-muted-foreground font-light text-base sm:text-lg max-w-2xl">
-        Pantau metrik utama, performa situs, dan unduh laporan aktivitas secara berkala.
+      <p
+        class="text-muted-foreground font-light text-base sm:text-lg max-w-2xl"
+      >
+        Pantau metrik utama, performa situs, dan unduh laporan aktivitas secara
+        berkala.
       </p>
     </section>
 
@@ -28,36 +66,36 @@ import ReportsView from "../../../components/dashboard/reports/ReportsView.astro
       <!-- Left Column: Stats -->
       <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
         <StatCard
-          title="Total Klik (Bulan Ini)"
-          value="124,500"
-          trend="+15%"
+          title="Total Klaim Job"
+          value={formatNumber(totalClicks)}
+          trend=""
           trendType="up"
           colorClass="text-chart-2"
           iconName="activity"
         />
-        
+
         <StatCard
           title="Konversi Campaign"
-          value="4.2%"
-          trend="+1.2%"
+          value={`${conversionRate}%`}
+          trend="Selesai"
           trendType="up"
           colorClass="text-primary"
           iconName="money"
         />
-        
+
         <StatCard
           title="Bounce Rate"
           value="45%"
-          trend="-5%"
+          trend=""
           trendType="up"
           colorClass="text-chart-1"
           iconName="arrowDown"
         />
-        
+
         <StatCard
-          title="Pengguna Aktif Harian"
-          value="8,540"
-          trend="+12%"
+          title="Pengguna Aktif"
+          value={formatNumber(activeUsers)}
+          trend=""
           trendType="up"
           colorClass="text-primary"
           iconName="activity"
@@ -82,6 +120,5 @@ import ReportsView from "../../../components/dashboard/reports/ReportsView.astro
         <ReportsView />
       </div>
     </div>
-    
   </div>
 </DashboardLayout>

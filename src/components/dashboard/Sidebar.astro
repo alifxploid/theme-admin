@@ -5,9 +5,7 @@ import { ModeToggle } from "../ModeToggle";
 <!--
   Desktop: Fixed sidebar icon-only di kiri (w-20)
   Mobile: Bottom nav bar (fixed bottom)
--->
-
-<!-- Desktop Sidebar -->
+--><!-- Desktop Sidebar -->
 <aside
   class="hidden lg:flex flex-col items-center justify-between w-20 shrink-0 py-4 sticky top-4 h-[calc(100vh-2rem)]"
   aria-label="Sidebar navigation"
@@ -25,41 +23,201 @@ import { ModeToggle } from "../ModeToggle";
 
     <!-- Nav Icons -->
     <nav
-      class="flex flex-col gap-8 bg-card py-8 px-2 rounded-full shadow-md w-14 items-center"
+      class="flex flex-col gap-6 bg-card py-6 px-2 rounded-full shadow-soft border border-border/50 w-14 items-center"
       aria-label="Main navigation"
     >
-      <a href="/dashboard" class="sidebar-link active group" title="Beranda" aria-label="Beranda">
+      <a
+        href="/dashboard"
+        class="sidebar-link active group"
+        title="Beranda"
+        aria-label="Beranda"
+      >
         <!-- Dashboard/Grid -->
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          ><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect
+            width="7"
+            height="5"
+            x="14"
+            y="3"
+            rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"
+          ></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg
+        >
       </a>
-      
-      <a href="/dashboard/campaigns" class="sidebar-link group" title="Campaign" aria-label="Campaign">
+
+      <a
+        href="/dashboard/campaigns"
+        class="sidebar-link group"
+        title="Campaign"
+        aria-label="Campaign"
+      >
         <!-- Megaphone -->
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          ><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg
+        >
       </a>
 
-      <a href="/dashboard/finance" class="sidebar-link group" title="Keuangan" aria-label="Keuangan">
+      <a
+        href="/dashboard/finance"
+        class="sidebar-link group"
+        title="Keuangan"
+        aria-label="Keuangan"
+      >
         <!-- Wallet/Credit Card -->
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          ><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path
+            d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path
+            d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg
+        >
       </a>
 
-      <a href="/dashboard/users" class="sidebar-link group" title="Pengguna" aria-label="Pengguna">
+      <a
+        href="/dashboard/users"
+        class="sidebar-link group"
+        title="Pengguna"
+        aria-label="Pengguna"
+      >
         <!-- Users -->
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-      </a>
-
-      <a href="/dashboard/reports" class="sidebar-link group" title="Laporan" aria-label="Laporan">
-        <!-- Analytics -->
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          ><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle
+            cx="9"
+            cy="7"
+            r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path
+            d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg
+        >
       </a>
 
       <div class="w-8 h-px bg-border my-1"></div>
 
-      <a href="/dashboard/settings" class="sidebar-link group" title="Pengaturan" aria-label="Pengaturan">
+      <a
+        href="/dashboard/kelola/withdraw"
+        class="sidebar-link group"
+        title="Kelola Withdraw"
+        aria-label="Kelola Withdraw"
+      >
+        <!-- Withdraw / Arrow Up -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-5 w-5"
+          ><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline
+            points="17 8 12 3 7 8"></polyline><line
+            x1="12"
+            x2="12"
+            y1="3"
+            y2="15"></line></svg
+        >
+      </a>
+
+      <a
+        href="/dashboard/kelola/deposit"
+        class="sidebar-link group"
+        title="Kelola Deposit"
+        aria-label="Kelola Deposit"
+      >
+        <!-- Deposit / Arrow Down -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-5 w-5"
+          ><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline
+            points="7 10 12 15 17 10"></polyline><line
+            x1="12"
+            x2="12"
+            y1="15"
+            y2="3"></line></svg
+        >
+      </a>
+
+      <div class="w-8 h-px bg-border my-1"></div>
+
+      <a
+        href="/dashboard/reports"
+        class="sidebar-link group"
+        title="Laporan"
+        aria-label="Laporan"
+      >
+        <!-- Analytics -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          ><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path
+            d="M22 12A10 10 0 0 0 12 2v10z"></path></svg
+        >
+      </a>
+
+      <a
+        href="/dashboard/settings"
+        class="sidebar-link group"
+        title="Pengaturan"
+        aria-label="Pengaturan"
+      >
         <!-- Settings -->
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="3"></circle>
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+          ></path>
         </svg>
       </a>
     </nav>
@@ -67,11 +225,11 @@ import { ModeToggle } from "../ModeToggle";
 
   <!-- Bottom: Theme toggle + logout -->
   <div class="flex flex-col items-center gap-4">
-    <div class="bg-card p-2 rounded-full shadow-md">
+    <div class="bg-card p-2 rounded-full shadow-soft border border-border/50">
       <ModeToggle client:load />
     </div>
     <button
-      class="w-12 h-12 rounded-full bg-card shadow-md flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
+      class="w-12 h-12 rounded-full bg-card shadow-soft border border-border/50 flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
       title="Logout"
       aria-label="Logout"
     >
@@ -85,8 +243,11 @@ import { ModeToggle } from "../ModeToggle";
         stroke-linecap="round"
         stroke-linejoin="round"
         ><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline
-          points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"
-        ></line></svg
+          points="16 17 21 12 16 7"></polyline><line
+          x1="21"
+          x2="9"
+          y1="12"
+          y2="12"></line></svg
       >
     </button>
   </div>
@@ -95,10 +256,10 @@ import { ModeToggle } from "../ModeToggle";
 <style>
   @reference "../../styles/global.css";
   .sidebar-link {
-    @apply flex items-center justify-center text-muted-foreground hover:text-primary transition-all duration-300;
+    @apply flex items-center justify-center w-10 h-10 rounded-full text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-all duration-300;
   }
   .sidebar-link.active {
-    @apply text-primary;
+    @apply bg-foreground text-background shadow-md;
   }
   .sidebar-link svg {
     @apply w-[1.125rem] h-[1.125rem];

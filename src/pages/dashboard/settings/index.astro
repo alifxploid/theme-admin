@@ -1,17 +1,28 @@
 ---
 import DashboardLayout from "../../../layouts/DashboardLayout.astro";
-import Header from "../../../components/dashboard/Header.astro";
 import StatCard from "../../../components/dashboard/StatCard.astro";
 import FinancialChart from "../../../components/dashboard/FinancialChart.astro";
 import QuickActions from "../../../components/dashboard/QuickActions.astro";
 import SettingsForm from "../../../components/dashboard/settings/SettingsForm.astro";
+import db from "../../../lib/db";
+
+// For demo purposes, we will fetch total admins if we had an admin role.
+// Since schema only has advertiser/publisher, let's just count total users as "pengguna terdaftar"
+const usersRow = await db("users")
+  .count<{ count: number }>("id as count")
+  .first();
+const totalUsers = Number(usersRow?.count || 0);
+
+// Just a pseudo-calculation for the demo context
+const lastBackupStr =
+  new Date().toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+  }) + " WIB";
 ---
 
 <DashboardLayout title="Pengaturan Sistem | Boost Admin">
   <div class="max-w-7xl mx-auto flex flex-col gap-6 lg:gap-8 pb-10">
-    <!-- Top Navigation / Header -->
-    <Header />
-
     <!-- Hero Section -->
     <section class="mt-2" aria-labelledby="welcome-heading">
       <h1
@@ -36,8 +47,8 @@ import SettingsForm from "../../../components/dashboard/settings/SettingsForm.as
       <!-- Left Column: Stats -->
       <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
         <StatCard
-          title="Admin Aktif"
-          value="3 Admin"
+          title="Total Pengguna"
+          value={`${totalUsers} Akun`}
           trend=""
           trendType="up"
           colorClass="text-primary"
@@ -55,7 +66,7 @@ import SettingsForm from "../../../components/dashboard/settings/SettingsForm.as
 
         <StatCard
           title="Backup Terakhir"
-          value="2 Jam Lalu"
+          value={lastBackupStr}
           trend="Success"
           trendType="up"
           colorClass="text-chart-1"
@@ -64,10 +75,10 @@ import SettingsForm from "../../../components/dashboard/settings/SettingsForm.as
 
         <StatCard
           title="Sisa Storage"
-          value="45 GB"
-          trend="-1 GB"
-          trendType="down"
-          colorClass="text-destructive"
+          value="45.2 GB"
+          trend="Aman"
+          trendType="up"
+          colorClass="text-primary"
           iconName="arrowDown"
         />
       </div>

@@ -9,7 +9,7 @@
   --background: oklch(0.96 0.01 95);
   /* Slightly darker off-white for main bg */
   --foreground: oklch(0.3438 0.0269 95.7226);
-  --card: oklch(100% 0.00011 271.152 / 0.476);
+  --card: oklch(1.0000 0 0);
   /* Pure white for cards */
   --card-foreground: oklch(0.1908 0.0020 106.5859);
   --popover: oklch(1.0000 0 0);
@@ -184,6 +184,8 @@
   --shadow-opacity: var(--shadow-opacity);
   --color-shadow-color: var(--shadow-color);
   --color-destructive-foreground: var(--destructive-foreground);
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 15px rgba(163, 230, 53, 0.3);
 }
 
 @layer base {
@@ -198,5 +200,16 @@
 
   html {
     @apply font-mono;
+  }
+}
+
+@layer utilities {
+  .pattern-stripe {
+    background-image: repeating-linear-gradient(45deg, #e5e7eb 0, #e5e7eb 2px, transparent 0, transparent 50%);
+    background-size: 6px 6px;
+  }
+
+  .dark .pattern-stripe {
+    background-image: repeating-linear-gradient(45deg, #374151 0, #374151 2px, transparent 0, transparent 50%);
   }
 }

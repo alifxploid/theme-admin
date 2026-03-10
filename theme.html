@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ecomora Style Premium Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#a3e635", // Lime green accent
+                        "primary-dark": "#84cc16",
+                        "background-light": "#f8f9fa", // Soft Gray from request
+                        "background-dark": "#111827", // Gray 900
+                        "card-light": "#ffffff",
+                        "card-dark": "#1f2937", // Gray 800
+                        "text-main-light": "#111827",
+                        "text-main-dark": "#f9fafb",
+                        "text-muted-light": "#6b7280",
+                        "text-muted-dark": "#9ca3af",
+                    },
+                    fontFamily: {
+                        display: ["'Plus Jakarta Sans'", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "3xl": "1.5rem", // 24px as requested
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(163, 230, 53, 0.3)',
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+        }
+
+        .pattern-stripe {
+            background-image: repeating-linear-gradient(45deg, #e5e7eb 0, #e5e7eb 2px, transparent 0, transparent 50%);
+            background-size: 6px 6px;
+        }
+
+        .dark .pattern-stripe {
+            background-image: repeating-linear-gradient(45deg, #374151 0, #374151 2px, transparent 0, transparent 50%);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark min-h-screen text-text-main-light dark:text-text-main-dark transition-colors duration-300 pb-8">
+    <div class="px-4 md:px-8 pt-6 pb-6 flex justify-center sticky top-0 z-50">
+        <nav
+            class="w-full max-w-[1400px] bg-white dark:bg-card-dark rounded-3xl shadow-soft px-6 py-4 border border-gray-100 dark:border-gray-700/50">
+            <div class="flex flex-col lg:flex-row justify-between items-center gap-4 lg:gap-6">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="w-8 h-8 bg-black dark:bg-white rounded-full flex items-center justify-center text-white dark:text-black font-bold italic">
+                        e</div>
+                    <span class="text-xl font-bold tracking-tight">Ecomora</span>
+                </div>
+                <div
+                    class="flex items-center gap-1 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 no-scrollbar justify-center">
+                    <a class="flex items-center gap-2 px-4 py-2 bg-black dark:bg-white text-white dark:text-black rounded-full text-sm font-medium whitespace-nowrap transition-colors"
+                        href="#">
+                        <span class="material-icons-round text-lg">dashboard</span>
+                        Dashboard
+                    </a>
+                    <a class="flex items-center gap-2 px-4 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-full text-sm font-medium whitespace-nowrap transition-colors"
+                        href="#">
+                        <span class="material-icons-round text-lg">inventory_2</span>
+                        Products
+                    </a>
+                    <a class="flex items-center gap-2 px-4 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-full text-sm font-medium whitespace-nowrap transition-colors"
+                        href="#">
+                        <span class="material-icons-round text-lg">receipt_long</span>
+                        Purchases
+                    </a>
+                    <a class="flex items-center gap-2 px-4 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-full text-sm font-medium whitespace-nowrap transition-colors"
+                        href="#">
+                        <span class="material-icons-round text-lg">people</span>
+                        Customers
+                    </a>
+                    <a class="flex items-center gap-2 px-4 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-full text-sm font-medium whitespace-nowrap transition-colors"
+                        href="#">
+                        <span class="material-icons-round text-lg">pie_chart</span>
+                        Analytics
+                    </a>
+                    <a class="flex items-center gap-2 px-4 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-full text-sm font-medium whitespace-nowrap transition-colors"
+                        href="#">
+                        <span class="material-icons-round text-lg">settings</span>
+                        Settings
+                    </a>
+                </div>
+                <div class="flex items-center gap-3 min-w-max">
+                    <img alt="Andriano Darwin"
+                        class="w-10 h-10 rounded-full object-cover border-2 border-white dark:border-gray-600 shadow-sm"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuChgM8rh97pS0uxjFFb4I6sswBlmVv6fQk0YV7U8otxZ2_Ab4g9gWjF-O_6-8Ak-sxD8QmCtFpRpkNL60GOd1ecvBvs8B8t_THLkpboHOJEEliubY-G_wCXqUotsXedjZnVs1nV9L9sqTi4Nci9c9IxTjum-Tn8ps095-3wsnBHrQcb_d472XLQ-922t1j8yw00iraQsQ_YBcn12JLg_FX6Hfejr39IH1nc2Ool-ifmerLglQebrRuYW5i7uLwYmkHQnLvPgQVDz1vm" />
+                    <div class="hidden md:flex items-center gap-2 cursor-pointer">
+                        <span class="text-sm font-semibold">Andriano Darwin</span>
+                        <span class="material-icons-round text-gray-400">expand_more</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <div class="px-4 md:px-8 flex justify-center">
+        <div
+            class="w-full max-w-[1400px] bg-card-light dark:bg-card-dark rounded-3xl shadow-soft p-6 md:p-8 flex flex-col gap-8 transition-colors duration-300 border border-gray-100 dark:border-gray-700/50">
+            <main class="flex flex-col gap-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <h1 class="text-2xl font-bold">Dashboard</h1>
+                    <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                        <div class="relative flex-grow sm:flex-grow-0">
+                            <span
+                                class="absolute left-3 top-1/2 -translate-y-1/2 material-icons-round text-gray-400">search</span>
+                            <input
+                                class="w-full sm:w-64 pl-10 pr-4 py-2.5 rounded-full bg-gray-50 dark:bg-gray-800 border-none focus:ring-2 focus:ring-black dark:focus:ring-white text-sm transition-all"
+                                placeholder="Search product..." type="text" />
+                        </div>
+                        <div class="flex gap-3">
+                            <button
+                                class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium transition-colors">
+                                <span class="material-icons-round text-base">file_upload</span>
+                                Export CSV
+                            </button>
+                            <button
+                                class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium transition-colors">
+                                <span class="material-icons-round text-base">file_download</span>
+                                Download Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-3 flex flex-col gap-6">
+                        <div
+                            class="bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6 flex flex-col justify-between h-full relative group hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-sm text-text-muted-light dark:text-text-muted-dark font-medium mb-1">
+                                        Total Products Sales</p>
+                                    <div class="flex items-center gap-3">
+                                        <h2 class="text-3xl font-bold">202,324</h2>
+                                        <span
+                                            class="bg-primary text-black text-xs font-bold px-2 py-1 rounded-full">+10%
+                                            <span
+                                                class="material-icons-round text-[10px] align-middle">refresh</span></span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-white dark:bg-gray-700 rounded-full flex items-center justify-center shadow-sm">
+                                    <span class="material-icons-round text-gray-400">show_chart</span>
+                                </div>
+                            </div>
+                            <div
+                                class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center cursor-pointer group-hover:opacity-80">
+                                <span
+                                    class="text-sm font-medium underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4">View
+                                    Sales Details</span>
+                                <span
+                                    class="material-icons-round text-gray-400 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6 flex flex-col justify-between h-full relative group hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-sm text-text-muted-light dark:text-text-muted-dark font-medium mb-1">
+                                        Total Volume Of Products</p>
+                                    <div class="flex items-center gap-3">
+                                        <h2 class="text-3xl font-bold">123,726</h2>
+                                        <span
+                                            class="bg-red-400 text-white text-xs font-bold px-2 py-1 rounded-full">-12%
+                                            <span
+                                                class="material-icons-round text-[10px] align-middle">refresh</span></span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-white dark:bg-gray-700 rounded-full flex items-center justify-center shadow-sm">
+                                    <span class="material-icons-round text-gray-400">storefront</span>
+                                </div>
+                            </div>
+                            <div
+                                class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center cursor-pointer group-hover:opacity-80">
+                                <span
+                                    class="text-sm font-medium underline decoration-gray-300 dark:decoration-gray-600 underline-offset-4">View
+                                    All Products</span>
+                                <span
+                                    class="material-icons-round text-gray-400 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6 flex flex-col">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <p class="text-sm text-text-muted-light dark:text-text-muted-dark font-medium mb-1">
+                                    Total Products Sales</p>
+                                <div class="flex items-center gap-3">
+                                    <h2 class="text-4xl font-bold">$500,324</h2>
+                                    <span class="bg-primary text-black text-xs font-bold px-2 py-1 rounded-full">+45%
+                                        <span
+                                            class="material-icons-round text-[10px] align-middle">refresh</span></span>
+                                </div>
+                            </div>
+                            <div
+                                class="w-10 h-10 bg-white dark:bg-gray-700 rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                                <span class="material-icons-round text-gray-500 text-sm">more_horiz</span>
+                            </div>
+                        </div>
+                        <div
+                            class="flex gap-4 text-xs font-medium text-text-muted-light dark:text-text-muted-dark mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-black dark:bg-white"></span> Total Revenue
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-600"></span> Total Profit
+                            </div>
+                        </div>
+                        <div class="flex-grow flex items-end justify-between gap-2 sm:gap-4 h-48 px-2 relative">
+                            <div
+                                class="absolute -left-2 top-0 bottom-8 flex flex-col justify-between text-[10px] text-gray-400 text-right pr-2 h-full hidden sm:flex">
+                                <span>7000</span>
+                                <span>6000</span>
+                                <span>5000</span>
+                                <span>4000</span>
+                                <span>3000</span>
+                                <span>2000</span>
+                                <span>1000</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 w-full ml-4 sm:ml-6 group">
+                                <div
+                                    class="w-full max-w-[50px] flex flex-col items-center gap-1 h-full justify-end relative">
+                                    <div
+                                        class="w-full bg-gray-200 dark:bg-gray-700 pattern-stripe rounded-t-lg h-[60%] relative group-hover:opacity-80 transition-opacity">
+                                        <div
+                                            class="absolute -top-6 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-700 px-2 py-1 rounded shadow text-[10px] hidden group-hover:block z-10">
+                                            3400</div>
+                                    </div>
+                                    <div class="w-full bg-black dark:bg-white rounded-b-xl h-[30%]"></div>
+                                </div>
+                                <span
+                                    class="text-xs font-bold bg-black dark:bg-white text-white dark:text-black px-3 py-1 rounded-full">Jan</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 w-full group">
+                                <div
+                                    class="w-full max-w-[50px] flex flex-col items-center gap-1 h-full justify-end relative">
+                                    <div
+                                        class="w-full bg-gray-200 dark:bg-gray-700 pattern-stripe rounded-t-lg h-[50%] relative group-hover:opacity-80 transition-opacity">
+                                        <div
+                                            class="absolute -top-6 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-700 px-2 py-1 rounded shadow text-[10px] hidden group-hover:block z-10">
+                                            2800</div>
+                                    </div>
+                                    <div class="w-full bg-black dark:bg-white rounded-b-xl h-[25%]"></div>
+                                </div>
+                                <span
+                                    class="text-xs font-bold bg-black dark:bg-white text-white dark:text-black px-3 py-1 rounded-full">Feb</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 w-full group">
+                                <div
+                                    class="w-full max-w-[50px] flex flex-col items-center gap-1 h-full justify-end relative">
+                                    <div
+                                        class="w-full bg-gray-200 dark:bg-gray-700 pattern-stripe rounded-t-lg h-[40%] relative group-hover:opacity-80 transition-opacity">
+                                        <div
+                                            class="absolute -top-6 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-700 px-2 py-1 rounded shadow text-[10px] hidden group-hover:block z-10">
+                                            4000</div>
+                                    </div>
+                                    <div class="w-full bg-black dark:bg-white rounded-b-xl h-[45%]"></div>
+                                </div>
+                                <span
+                                    class="text-xs font-bold bg-black dark:bg-white text-white dark:text-black px-3 py-1 rounded-full">Mar</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 w-full group">
+                                <div
+                                    class="w-full max-w-[50px] flex flex-col items-center gap-1 h-full justify-end relative">
+                                    <div
+                                        class="w-full bg-gray-200 dark:bg-gray-700 pattern-stripe rounded-t-lg h-[35%] relative group-hover:opacity-80 transition-opacity">
+                                        <div
+                                            class="absolute -top-6 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-700 px-2 py-1 rounded shadow text-[10px] hidden group-hover:block z-10">
+                                            2500</div>
+                                    </div>
+                                    <div class="w-full bg-black dark:bg-white rounded-b-xl h-[22%]"></div>
+                                </div>
+                                <span
+                                    class="text-xs font-bold bg-black dark:bg-white text-white dark:text-black px-3 py-1 rounded-full">May</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 w-full group">
+                                <div
+                                    class="w-full max-w-[50px] flex flex-col items-center gap-1 h-full justify-end relative">
+                                    <div
+                                        class="w-full bg-gray-200 dark:bg-gray-700 pattern-stripe rounded-t-lg h-[20%] relative group-hover:opacity-80 transition-opacity">
+                                        <div
+                                            class="absolute -top-6 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-700 px-2 py-1 rounded shadow text-[10px] hidden group-hover:block z-10">
+                                            4500</div>
+                                    </div>
+                                    <div class="w-full bg-black dark:bg-white rounded-b-xl h-[60%]"></div>
+                                </div>
+                                <span
+                                    class="text-xs font-bold bg-black dark:bg-white text-white dark:text-black px-3 py-1 rounded-full">Apr</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold">Total Sales Statistics</h3>
+                            <div
+                                class="bg-white dark:bg-gray-700 px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1 border border-gray-100 dark:border-gray-600 cursor-pointer">
+                                Monthly <span class="material-icons-round text-sm">expand_more</span>
+                            </div>
+                        </div>
+                        <div class="relative flex items-center justify-center h-64">
+                            <div class="w-48 h-48 rounded-full relative" style="background: conic-gradient(
+                                 black 0% 45%, 
+                                 #cbd5e1 45% 65%, 
+                                 #e2e8f0 65% 85%, 
+                                 #f1f5f9 85% 100%
+                             );">
+                                <div
+                                    class="absolute inset-4 bg-gray-50 dark:bg-gray-800 rounded-full flex flex-col items-center justify-center">
+                                    <span class="text-2xl font-bold">23,324</span>
+                                    <span
+                                        class="bg-primary text-black text-xs font-bold px-2 py-0.5 rounded-full mt-1">+45%
+                                        <span
+                                            class="material-icons-round text-[10px] align-middle">refresh</span></span>
+                                </div>
+                            </div>
+                            <div class="absolute top-4 left-0 text-xs">
+                                <div class="flex items-center gap-1 mb-1 text-gray-400"><span
+                                        class="w-2 h-2 rounded-full bg-gray-200"></span> Furniture</div>
+                                <span class="font-bold block ml-3">89,532</span>
+                            </div>
+                            <div class="absolute top-4 right-0 text-xs text-right">
+                                <div class="flex items-center justify-end gap-1 mb-1 text-gray-400"><span
+                                        class="w-2 h-2 rounded-full bg-black"></span> Shoes</div>
+                                <span class="font-bold block mr-3">1,88,500</span>
+                            </div>
+                            <div class="absolute bottom-12 left-0 text-xs">
+                                <div class="flex items-center gap-1 mb-1 text-gray-400"><span
+                                        class="w-2 h-2 rounded-full bg-gray-300"></span> Electronics</div>
+                                <span class="font-bold block ml-3">90,231</span>
+                            </div>
+                            <div class="absolute bottom-12 right-0 text-xs text-right">
+                                <div class="flex items-center justify-end gap-1 mb-1 text-gray-400"><span
+                                        class="w-2 h-2 rounded-full bg-gray-100"></span> Clothes</div>
+                                <span class="font-bold block mr-3">88,865</span>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <p class="text-text-muted-light dark:text-text-muted-dark text-sm mb-1">Total Number of
+                                Sales</p>
+                            <h3 class="text-2xl font-bold">3,44,0031</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-8 bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6 overflow-hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h3 class="font-bold text-lg">Recant Orders</h3>
+                                <p class="text-sm text-text-muted-light dark:text-text-muted-dark">Keep track of recant
+                                    order data and others information.</p>
+                            </div>
+                            <a class="flex items-center gap-1 text-sm font-medium border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-full hover:bg-white dark:hover:bg-gray-700 transition-colors"
+                                href="#">
+                                View All <span class="material-icons-round text-base">arrow_forward</span>
+                            </a>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full min-w-[600px] text-sm text-left">
+                                <thead
+                                    class="text-xs text-text-muted-light dark:text-text-muted-dark font-medium border-b border-gray-100 dark:border-gray-700">
+                                    <tr>
+                                        <th class="pb-3 pl-2 font-medium">Order Id</th>
+                                        <th class="pb-3 font-medium">Product Name</th>
+                                        <th class="pb-3 font-medium">Date</th>
+                                        <th class="pb-3 font-medium">Payment</th>
+                                        <th class="pb-3 font-medium">Amount</th>
+                                        <th class="pb-3 font-medium">Status</th>
+                                        <th class="pb-3 pr-2 font-medium text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100 dark:divide-gray-700/50">
+                                    <tr class="group hover:bg-white dark:hover:bg-gray-800 transition-colors">
+                                        <td class="py-4 pl-2 font-medium">#202523</td>
+                                        <td class="py-4 flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded bg-green-100 flex items-center justify-center text-green-600">
+                                                <span class="material-icons-round text-base">headphones</span>
+                                            </div>
+                                            Airpods Pro Max
+                                        </td>
+                                        <td class="py-4 text-text-muted-light dark:text-text-muted-dark">28 Mar 2025
+                                        </td>
+                                        <td class="py-4 text-text-muted-light dark:text-text-muted-dark">Mastercard</td>
+                                        <td class="py-4 font-semibold">$1,230.00</td>
+                                        <td class="py-4">
+                                            <span
+                                                class="bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-semibold">In
+                                                Progress</span>
+                                        </td>
+                                        <td class="py-4 pr-2 text-right">
+                                            <button class="text-gray-400 hover:text-black dark:hover:text-white"><span
+                                                    class="material-icons-round">more_horiz</span></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="group hover:bg-white dark:hover:bg-gray-800 transition-colors">
+                                        <td class="py-4 pl-2 font-medium">#202522</td>
+                                        <td class="py-4 flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded bg-orange-100 flex items-center justify-center text-orange-600">
+                                                <span class="material-icons-round text-base">checkroom</span>
+                                            </div>
+                                            Summer Clothes
+                                        </td>
+                                        <td class="py-4 text-text-muted-light dark:text-text-muted-dark">27 Mar 2025
+                                        </td>
+                                        <td class="py-4 text-text-muted-light dark:text-text-muted-dark">Paypal</td>
+                                        <td class="py-4 font-semibold">$3,112.00</td>
+                                        <td class="py-4">
+                                            <span
+                                                class="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-300 px-3 py-1 rounded-full text-xs font-semibold">Complete</span>
+                                        </td>
+                                        <td class="py-4 pr-2 text-right">
+                                            <button class="text-gray-400 hover:text-black dark:hover:text-white"><span
+                                                    class="material-icons-round">more_horiz</span></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="group hover:bg-white dark:hover:bg-gray-800 transition-colors">
+                                        <td class="py-4 pl-2 font-medium">#202521</td>
+                                        <td class="py-4 flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded bg-cyan-100 flex items-center justify-center text-cyan-600">
+                                                <span class="material-icons-round text-base">do_not_step</span>
+                                            </div>
+                                            Nike Shoes
+                                        </td>
+                                        <td class="py-4 text-text-muted-light dark:text-text-muted-dark">26 Mar 2025
+                                        </td>
+                                        <td class="py-4 text-text-muted-light dark:text-text-muted-dark">Mastercard</td>
+                                        <td class="py-4 font-semibold">$1,211.00</td>
+                                        <td class="py-4">
+                                            <span
+                                                class="bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-300 px-3 py-1 rounded-full text-xs font-semibold">Waiting</span>
+                                        </td>
+                                        <td class="py-4 pr-2 text-right">
+                                            <button class="text-gray-400 hover:text-black dark:hover:text-white"><span
+                                                    class="material-icons-round">more_horiz</span></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="group hover:bg-white dark:hover:bg-gray-800 transition-colors">
+                                        <td class="py-4 pl-2 font-medium">#202520</td>
+                                        <td class="py-4 flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded bg-gray-200 flex items-center justify-center text-gray-600">
+                                                <span class="material-icons-round text-base">table_bar</span>
+                                            </div>
+                                            Front Table CSS
+                                        </td>
+                                        <td class="py-4 text-text-muted-light dark:text-text-muted-dark">25 Mar 2025
+                                        </td>
+                                        <td class="py-4 text-text-muted-light dark:text-text-muted-dark">Visa</td>
+                                        <td class="py-4 font-semibold">$42,121.00</td>
+                                        <td class="py-4">
+                                            <span
+                                                class="bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-semibold">In
+                                                Progress</span>
+                                        </td>
+                                        <td class="py-4 pr-2 text-right">
+                                            <button class="text-gray-400 hover:text-black dark:hover:text-white"><span
+                                                    class="material-icons-round">more_horiz</span></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6 flex flex-col">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold">Top Selling Products</h3>
+                            <div
+                                class="bg-white dark:bg-gray-700 px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1 border border-gray-100 dark:border-gray-600 cursor-pointer">
+                                Monthly <span class="material-icons-round text-sm">expand_more</span>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 rounded-xl p-4 flex gap-4 items-center shadow-sm mb-6">
+                            <div
+                                class="w-12 h-12 bg-gray-100 dark:bg-gray-600 rounded-lg flex items-center justify-center">
+                                <span class="material-icons-round text-2xl">watch</span>
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-sm">Apple Watch Series 10 46mm GPS</h4>
+                                <div class="flex justify-between text-xs mt-1">
+                                    <span class="text-text-muted-light dark:text-text-muted-dark">Brand: <span
+                                            class="font-semibold text-black dark:text-white">Apple</span></span>
+                                    <span class="text-text-muted-light dark:text-text-muted-dark">10.2k Stock
+                                        Available</span>
+                                </div>
+                                <div class="mt-2 font-bold">$799.00</div>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <span class="w-1 h-1 rounded-full bg-black dark:bg-white"></span>
+                                <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                                <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                            </div>
+                        </div>
+                        <div class="flex-grow flex items-end justify-between gap-4 mt-auto">
+                            <div class="flex flex-col items-center gap-2">
+                                <span
+                                    class="text-xs bg-gray-200 dark:bg-gray-600 px-2 py-0.5 rounded text-gray-500 mb-1">840</span>
+                                <div class="w-8 bg-black dark:bg-white rounded-t-lg h-2" style="height: 10px;"></div>
+                                <span class="text-xs font-medium">Tue</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <span class="text-xs font-bold mb-1">2000</span>
+                                <div class="w-8 bg-black dark:bg-white rounded-t-lg h-12 relative">
+                                    <div
+                                        class="absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-1 bg-black/10 dark:bg-white/20 rounded-full">
+                                    </div>
+                                </div>
+                                <span class="text-xs font-medium">Wed</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <span
+                                    class="text-xs bg-gray-200 dark:bg-gray-600 px-2 py-0.5 rounded text-gray-500 mb-1">6000</span>
+                                <div class="w-8 bg-gray-200 dark:bg-gray-600 pattern-stripe rounded-t-lg h-32"></div>
+                                <span class="text-xs font-medium">Thu</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <span
+                                    class="text-xs bg-gray-200 dark:bg-gray-600 px-2 py-0.5 rounded text-gray-500 mb-1">1200</span>
+                                <div class="w-8 bg-black dark:bg-white rounded-t-lg h-8"></div>
+                                <span class="text-xs font-medium">Fri</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

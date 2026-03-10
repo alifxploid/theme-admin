@@ -1,92 +1,281 @@
 ---
-import { MobileModeToggle } from "../MobileModeToggle";
+import { ModeToggle } from "../ModeToggle";
 
-interface Props {
-  activeTab?: string;
-  tabs?: string[];
-}
-
-const { activeTab = "", tabs = [] } = Astro.props;
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { href: "/dashboard", icon: "dashboard", label: "Dashboard" },
+  { href: "/dashboard/campaigns", icon: "campaign", label: "Campaign" },
+  {
+    href: "/dashboard/finance",
+    icon: "account_balance_wallet",
+    label: "Keuangan",
+  },
+  { href: "/dashboard/users", icon: "people", label: "Pengguna" },
+  {
+    label: "Kelola",
+    icon: "account_balance",
+    subItems: [
+      {
+        href: "/dashboard/kelola/withdraw",
+        icon: "arrow_upward",
+        label: "Withdraw",
+      },
+      {
+        href: "/dashboard/kelola/deposit",
+        icon: "arrow_downward",
+        label: "Deposit",
+      },
+    ],
+  },
+  { href: "/dashboard/reports", icon: "pie_chart", label: "Laporan" },
+  { href: "/dashboard/settings", icon: "settings", label: "Pengaturan" },
+];
 ---
 
-<header class="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/50 flex flex-wrap items-center justify-between gap-4 px-4 py-3 md:py-2 md:bg-transparent md:border-transparent md:backdrop-blur-none md:static md:justify-end lg:justify-between">
-  <!-- Mobile App Brand (Hidden on Desktop) -->
-  <div class="flex md:hidden items-center gap-3">
-    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-chart-2 flex items-center justify-center text-primary-foreground text-sm font-bold shadow-md shadow-primary/30">
-      B
-    </div>
-    <span class="text-lg font-bold text-foreground tracking-tight">Boost<span class="text-primary">.</span></span>
-  </div>
+<div class="px-4 md:px-8 pt-6 pb-6 flex justify-center sticky top-0 z-50">
+  <nav
+    class="w-full max-w-[1400px] bg-card rounded-3xl shadow-soft px-4 md:px-6 py-4 border border-border/50 relative"
+  >
+    <div class="flex justify-between items-center gap-4 lg:gap-6">
+      <!-- Brand & Mobile Actions -->
+      <div class="flex items-center gap-2">
+        <div
+          class="w-8 h-8 rounded-full bg-foreground flex items-center justify-center text-background text-sm font-bold shadow-sm"
+        >
+          B
+        </div>
+        <span class="text-xl font-bold tracking-tight text-foreground"
+          >Boost</span
+        >
+      </div>
 
-  <!-- Nav Pills (Desktop Only / Scrollable on Mobile) -->
-  {tabs.length > 0 && (
+      <!-- Desktop Nav Links -->
+      <div class="hidden xl:flex items-center gap-1 justify-center">
+        {
+          navItems.map((item) => {
+            if (item.subItems) {
+              const isActive = currentPath.startsWith("/dashboard/kelola");
+              return (
+                <div class="relative group">
+                  <button
+                    class={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+                      isActive
+                        ? "bg-foreground text-background shadow-md"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/80"
+                    }`}
+                  >
+                    <span class="material-icons-round text-lg">
+                      {item.icon}
+                    </span>
+                    {item.label}
+                    <span class="material-icons-round text-sm ml-1 transition-transform group-hover:rotate-180">
+                      expand_more
+                    </span>
+                  </button>
+                  <div class="absolute top-full left-0 mt-2 w-48 bg-card rounded-2xl shadow-xl border border-border/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden">
+                    {item.subItems.map((sub) => {
+                      const isSubActive = currentPath === sub.href;
+                      return (
+                        <a
+                          href={sub.href}
+                          class={`flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${
+                            isSubActive
+                              ? "bg-muted/50 text-foreground"
+                              : "text-muted-foreground hover:bg-muted/30 hover:text-foreground"
+                          }`}
+                        >
+                          <span class="material-icons-round text-lg">
+                            {sub.icon}
+                          </span>
+                          {sub.label}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            }
+
+            const isActive =
+              currentPath === item.href ||
+              (item.href !== "/dashboard" &&
+                item.href &&
+                currentPath.startsWith(item.href));
+            return (
+              <a
+                href={item.href}
+                class={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+                  isActive
+                    ? "bg-foreground text-background shadow-md"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/80"
+                }`}
+              >
+                <span class="material-icons-round text-lg">{item.icon}</span>
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <!-- Desktop & Mobile Right Actions -->
+      <div class="flex items-center gap-3 shrink-0">
+        <!-- Desktop Mode Toggle -->
+        <div class="hidden xl:block">
+          <ModeToggle client:load />
+        </div>
+
+        <div class="hidden xl:block h-6 w-px bg-border mx-1"></div>
+
+        <!-- Desktop User Profile -->
+        <div class="hidden xl:flex items-center gap-3 cursor-pointer group">
+          <img
+            alt="Admin"
+            class="w-10 h-10 rounded-full object-cover border-2 border-background shadow-sm"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuChgM8rh97pS0uxjFFb4I6sswBlmVv6fQk0YV7U8otxZ2_Ab4g9gWjF-O_6-8Ak-sxD8QmCtFpRpkNL60GOd1ecvBvs8B8t_THLkpboHOJEEliubY-G_wCXqUotsXedjZnVs1nV9L9sqTi4Nci9c9IxTjum-Tn8ps095-3wsnBHrQcb_d472XLQ-922t1j8yw00iraQsQ_YBcn12JLg_FX6Hfejr39IH1nc2Ool-ifmerLglQebrRuYW5i7uLwYmkHQnLvPgQVDz1vm"
+          />
+          <div class="flex items-center gap-1">
+            <span
+              class="text-sm font-semibold text-foreground group-hover:text-primary transition-colors"
+              >Admin</span
+            >
+            <span class="material-icons-round text-muted-foreground text-sm"
+              >expand_more</span
+            >
+          </div>
+        </div>
+
+        <!-- Mobile Actions -->
+        <div class="flex items-center gap-3 xl:hidden">
+          <ModeToggle client:load />
+          <button
+            id="mobile-menu-btn"
+            class="w-10 h-10 rounded-full bg-muted/50 flex items-center justify-center text-foreground hover:bg-muted transition-colors border border-border/50"
+          >
+            <span class="material-icons-round">menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
     <div
-      class="bg-card rounded-full p-1.5 hidden lg:flex items-center shadow-sm overflow-x-auto max-w-full scrollbar-none"
+      id="mobile-menu-dropdown"
+      class="hidden xl:hidden flex-col gap-2 pt-4 mt-4 border-t border-border/50"
     >
       {
-        tabs.map((tab) => (
-          <a
-            href={`#${tab.toLowerCase()}`}
-            class={`whitespace-nowrap px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-              activeTab === tab
-                ? "bg-primary text-primary-foreground shadow-md shadow-primary/30"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {tab}
-          </a>
-        ))
+        navItems.map((item) => {
+          if (item.subItems) {
+            const isActive = currentPath.startsWith("/dashboard/kelola");
+            return (
+              <div class="flex flex-col gap-1">
+                <div
+                  class={`flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? "bg-foreground text-background shadow-md"
+                      : "text-muted-foreground bg-muted/30"
+                  }`}
+                >
+                  <div class="flex items-center gap-3">
+                    <span class="material-icons-round text-xl">
+                      {item.icon}
+                    </span>
+                    {item.label}
+                  </div>
+                </div>
+                <div class="flex flex-col mt-1 gap-1">
+                  {item.subItems.map((sub) => {
+                    const isSubActive = currentPath === sub.href;
+                    return (
+                      <a
+                        href={sub.href}
+                        class={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                          isSubActive
+                            ? "bg-foreground/10 text-foreground"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                        }`}
+                      >
+                        <span class="w-8 flex justify-center">
+                          <span class="material-icons-round text-lg text-muted-foreground/50">
+                            {sub.icon}
+                          </span>
+                        </span>
+                        {sub.label}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          }
+
+          const isActive =
+            currentPath === item.href ||
+            (item.href !== "/dashboard" &&
+              item.href &&
+              currentPath.startsWith(item.href));
+          return (
+            <a
+              href={item.href}
+              class={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all duration-200 ${
+                isActive
+                  ? "bg-foreground text-background shadow-md"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/80"
+              }`}
+            >
+              <span class="material-icons-round text-xl">{item.icon}</span>
+              {item.label}
+            </a>
+          );
+        })
       }
-    </div>
-  )}
 
-  <!-- Right Side: Actions + Avatar -->
-  <div
-    class="flex items-center gap-4 md:gap-6 md:bg-card md:px-4 md:py-2 md:rounded-full md:shadow-sm md:ml-auto"
-  >
-    <!-- Dark Mode Toggle (Mobile Only) -->
-    <div class="block md:hidden">
-      <MobileModeToggle client:load />
-    </div>
-
-    <!-- Notification Bell -->
-    <button
-      class="relative text-muted-foreground hover:text-foreground transition-colors"
-      aria-label="Notifications"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-5 w-5 md:h-4 md:w-4"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        ><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path
-          d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg
-      >
-      <span
-        class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-primary rounded-full border-2 border-background md:border-card"
-      ></span>
-    </button>
-
-    <!-- Divider -->
-    <div class="h-5 w-px bg-border hidden sm:block"></div>
-
-    <!-- Admin Profile -->
-    <div class="flex items-center gap-2.5">
+      <!-- Mobile Profile section -->
       <div
-        class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-chart-2 flex items-center justify-center text-primary-foreground text-xs font-bold shrink-0"
+        class="mt-2 pt-4 border-t border-border/50 flex items-center gap-3 px-2 cursor-pointer pb-2"
       >
-        A
-      </div>
-      <div class="hidden md:block">
-        <p class="text-sm font-semibold text-foreground leading-tight">Admin</p>
-        <p class="text-[10px] text-primary font-semibold tracking-wider uppercase">
-          Super Admin
-        </p>
+        <img
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuChgM8rh97pS0uxjFFb4I6sswBlmVv6fQk0YV7U8otxZ2_Ab4g9gWjF-O_6-8Ak-sxD8QmCtFpRpkNL60GOd1ecvBvs8B8t_THLkpboHOJEEliubY-G_wCXqUotsXedjZnVs1nV9L9sqTi4Nci9c9IxTjum-Tn8ps095-3wsnBHrQcb_d472XLQ-922t1j8yw00iraQsQ_YBcn12JLg_FX6Hfejr39IH1nc2Ool-ifmerLglQebrRuYW5i7uLwYmkHQnLvPgQVDz1vm"
+          alt="Admin"
+          class="w-10 h-10 rounded-full object-cover border-2 border-background shadow-sm"
+        />
+        <div class="flex flex-col">
+          <span class="text-sm font-semibold text-foreground">Admin</span>
+          <span class="text-xs text-muted-foreground">admin@boost.com</span>
+        </div>
+        <span class="material-icons-round text-muted-foreground ml-auto"
+          >chevron_right</span
+        >
       </div>
     </div>
-  </div>
-</header>
+  </nav>
+</div>
+
+<script>
+  const setupMobileMenu = () => {
+    const btn = document.getElementById("mobile-menu-btn");
+    const menu = document.getElementById("mobile-menu-dropdown");
+    const icon = btn?.querySelector(".material-icons-round");
+
+    if (btn && menu && icon) {
+      btn.addEventListener("click", () => {
+        const isHidden = menu.classList.contains("hidden");
+        if (isHidden) {
+          menu.classList.remove("hidden");
+          menu.classList.add("flex");
+          icon.textContent = "close";
+        } else {
+          menu.classList.remove("flex");
+          menu.classList.add("hidden");
+          icon.textContent = "menu";
+        }
+      });
+    }
+  };
+
+  // Run on first load
+  setupMobileMenu();
+
+  // Setup again on Astro page transitions if SPA mode is used
+  document.addEventListener("astro:page-load", setupMobileMenu);
+</script>

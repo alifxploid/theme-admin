@@ -1,17 +1,45 @@
 ---
 import DashboardLayout from "../../../layouts/DashboardLayout.astro";
-import Header from "../../../components/dashboard/Header.astro";
 import StatCard from "../../../components/dashboard/StatCard.astro";
 import FinancialChart from "../../../components/dashboard/FinancialChart.astro";
 import QuickActions from "../../../components/dashboard/QuickActions.astro";
 import CampaignList from "../../../components/dashboard/campaigns/CampaignList.astro";
+import db from "../../../lib/db";
+
+// SSR Query Logic
+const campaigns = await db("campaigns").orderBy("created_at", "desc").limit(10);
+
+// Calculate Aggregate Stats
+const activeCampaigns = await db("campaigns")
+  .where({ status: "active" })
+  .count<{ count: number }>("id as count")
+  .first();
+
+const totalBudgetRow = await db("campaigns")
+  .sum<{ total: number }>("total_budget as total")
+  .first();
+
+const completedCampaigns = await db("campaigns")
+  .where({ status: "completed" })
+  .count<{ count: number }>("id as count")
+  .first();
+
+const pendingCampaigns = await db("campaigns")
+  .whereIn("status", ["draft", "paused"])
+  .count<{ count: number }>("id as count")
+  .first();
+
+const formatCurrency = (amount: number) => {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    minimumFractionDigits: 0,
+  }).format(amount || 0);
+};
 ---
 
 <DashboardLayout title="Manajemen Campaign | Boost Admin">
   <div class="max-w-7xl mx-auto flex flex-col gap-6 lg:gap-8 pb-10">
-    <!-- Top Navigation / Header -->
-    <Header />
-
     <!-- Hero Section -->
     <section class="mt-2" aria-labelledby="welcome-heading">
       <h1
@@ -37,8 +65,8 @@ import CampaignList from "../../../components/dashboard/campaigns/CampaignList.a
       <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
         <StatCard
           title="Campaign Aktif"
-          value="45 Campaign"
-          trend="+12%"
+          value={`${activeCampaigns?.count ?? 0} Campaign`}
+          trend=""
           trendType="up"
           colorClass="text-chart-2"
           iconName="activity"
@@ -46,8 +74,8 @@ import CampaignList from "../../../components/dashboard/campaigns/CampaignList.a
 
         <StatCard
           title="Total Budget Advertiser"
-          value="Rp 8,500,000"
-          trend="+5%"
+          value={formatCurrency(Number(totalBudgetRow?.total ?? 0))}
+          trend=""
           trendType="up"
           colorClass="text-primary"
           iconName="wallet"
@@ -55,7 +83,7 @@ import CampaignList from "../../../components/dashboard/campaigns/CampaignList.a
 
         <StatCard
           title="Campaign Selesai"
-          value="120 Campaign"
+          value={`${completedCampaigns?.count ?? 0} Campaign`}
           trend=""
           trendType="down"
           colorClass="text-chart-1"
@@ -63,9 +91,9 @@ import CampaignList from "../../../components/dashboard/campaigns/CampaignList.a
         />
 
         <StatCard
-          title="Menunggu Persetujuan"
-          value="12 Campaign"
-          trend="-2%"
+          title="Menunggu Persetujuan / Draft"
+          value={`${pendingCampaigns?.count ?? 0} Campaign`}
+          trend=""
           trendType="down"
           colorClass="text-destructive"
           iconName="arrowDown"
@@ -87,7 +115,7 @@ import CampaignList from "../../../components/dashboard/campaigns/CampaignList.a
 
       <!-- Main Content Grid -->
       <div class="lg:col-span-2">
-        <CampaignList />
+        <CampaignList campaigns={campaigns} />
       </div>
     </div>
   </div>

@@ -1,10 +1,14 @@
 ---
-import { 
-  Home, 
-  CreditCard, 
-  Megaphone, 
-  Users, 
-  Settings 
+import {
+  Home,
+  CreditCard,
+  Megaphone,
+  Users,
+  Settings,
+  Upload,
+  Download,
+  Layers,
+  X,
 } from "lucide-react";
 
 const currentPath = Astro.url.pathname;
@@ -13,9 +17,19 @@ const navItems = [
   { href: "/dashboard", icon: Home, label: "Beranda" },
   { href: "/dashboard/campaigns", icon: Megaphone, label: "Campaign" },
   { href: "/dashboard/finance", icon: CreditCard, label: "Keuangan" },
-  { href: "/dashboard/users", icon: Users, label: "Pengguna" },
-  { href: "/dashboard/settings", icon: Settings, label: "Pengaturan" }
+  { id: "kelola-toggle", icon: Layers, label: "Kelola", isKelola: true },
+  { href: "/dashboard/settings", icon: Settings, label: "Pengaturan" },
 ];
+
+const kelolaItems = [
+  { href: "/dashboard/kelola/withdraw", icon: Upload, label: "Withdraw" },
+  { href: "/dashboard/kelola/deposit", icon: Download, label: "Deposit" },
+  { href: "/dashboard/users", icon: Users, label: "Pengguna" },
+];
+
+const isKelolaActive =
+  currentPath.startsWith("/dashboard/kelola") ||
+  currentPath.startsWith("/dashboard/users");
 ---
 
 <nav
@@ -25,30 +39,123 @@ const navItems = [
 >
   {
     navItems.map((item) => {
-      const isActive = currentPath === item.href;
+      if (item.isKelola) {
+        const Icon = item.icon;
+        return (
+          <button
+            id={item.id as string}
+            class="relative flex flex-1 flex-col items-center justify-center gap-1 group py-1"
+            aria-label={item.label}
+          >
+            <div
+              class={`flex items-center justify-center w-14 h-8 rounded-full transition-all duration-300 ${
+                isKelolaActive
+                  ? "bg-foreground text-background scale-110 shadow-md"
+                  : "text-muted-foreground group-hover:bg-muted group-hover:text-foreground"
+              }`}
+            >
+              <Icon
+                className="w-[1.125rem] h-[1.125rem]"
+                strokeWidth={isKelolaActive ? 2.5 : 2}
+              />
+            </div>
+            <span
+              class={`text-[10px] font-medium tracking-wide transition-colors duration-300 ${
+                isKelolaActive
+                  ? "text-foreground font-bold"
+                  : "text-muted-foreground"
+              }`}
+            >
+              {item.label}
+            </span>
+          </button>
+        );
+      }
+
+      const isActive =
+        item.href &&
+        (currentPath === item.href ||
+          (item.href !== "/dashboard" &&
+            currentPath.startsWith(item.href as string)));
       const Icon = item.icon;
       return (
-        <a 
-          href={item.href} 
+        <a
+          href={item.href}
           class="relative flex flex-1 flex-col items-center justify-center gap-1 group py-1"
           aria-label={item.label}
         >
-          <div class={`flex items-center justify-center w-14 h-8 rounded-full transition-all duration-300 ${
-            isActive 
-              ? 'bg-primary/15 text-primary scale-110 shadow-sm' 
-              : 'text-muted-foreground group-hover:bg-muted group-hover:text-foreground'
-          }`}>
-            <Icon className="w-[1.125rem] h-[1.125rem]" strokeWidth={isActive ? 2.5 : 2} />
+          <div
+            class={`flex items-center justify-center w-14 h-8 rounded-full transition-all duration-300 ${
+              isActive
+                ? "bg-foreground text-background scale-110 shadow-md"
+                : "text-muted-foreground group-hover:bg-muted group-hover:text-foreground"
+            }`}
+          >
+            <Icon
+              className="w-[1.125rem] h-[1.125rem]"
+              strokeWidth={isActive ? 2.5 : 2}
+            />
           </div>
-          <span class={`text-[10px] font-medium tracking-wide transition-colors duration-300 ${
-            isActive ? 'text-primary font-bold' : 'text-muted-foreground'
-          }`}>
+          <span
+            class={`text-[10px] font-medium tracking-wide transition-colors duration-300 ${
+              isActive ? "text-foreground font-bold" : "text-muted-foreground"
+            }`}
+          >
             {item.label}
           </span>
         </a>
       );
     })
   }
+
+  <!-- Kelola Popup Overlay -->
+  <div
+    id="kelola-popup-overlay"
+    class="fixed inset-0 bg-background/50 backdrop-blur-sm z-40 invisible opacity-0 transition-all duration-300"
+  >
+  </div>
+
+  <!-- Kelola Popup Menu -->
+  <div
+    id="kelola-popup-menu"
+    class="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+4.5rem)] left-4 right-4 bg-card rounded-3xl shadow-xl border border-border/50 p-2 z-50 transform translate-y-10 invisible opacity-0 transition-all duration-300 flex flex-col gap-1"
+  >
+    <div
+      class="px-4 py-3 border-b border-border/50 flex items-center justify-between mb-1"
+    >
+      <span class="text-sm font-bold text-foreground">Menu Kelola</span>
+      <button
+        id="kelola-popup-close"
+        class="w-8 h-8 rounded-full bg-muted/50 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+      >
+        <X className="w-4 h-4" />
+      </button>
+    </div>
+
+    {
+      kelolaItems.map((sub) => {
+        const isSubActive = currentPath === sub.href;
+        const Icon = sub.icon;
+        return (
+          <a
+            href={sub.href}
+            class={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all duration-200 ${
+              isSubActive
+                ? "bg-foreground/10 text-foreground shadow-sm"
+                : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+            }`}
+          >
+            <div
+              class={`w-8 h-8 rounded-full flex items-center justify-center ${isSubActive ? "bg-background shadow-sm" : "bg-muted/50"}`}
+            >
+              <Icon className="w-4 h-4" strokeWidth={isSubActive ? 2.5 : 2} />
+            </div>
+            {sub.label}
+          </a>
+        );
+      })
+    }
+  </div>
 </nav>
 
 <style>
@@ -59,33 +166,80 @@ const navItems = [
 </style>
 
 <script>
-  let lastScrollTop = 0;
-  const bottomNav = document.getElementById('mobile-bottom-nav');
-  const scrollThreshold = 10; // Minimum scroll amount to trigger hide/show
+  const setupMobileNav = () => {
+    let lastScrollTop = 0;
+    const bottomNav = document.getElementById("mobile-bottom-nav");
+    const scrollThreshold = 10; // Minimum scroll amount to trigger hide/show
 
-  window.addEventListener('scroll', () => {
-    if (!bottomNav) return;
-    
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    
-    // Ignore bounce scrolling at the top
-    if (scrollTop <= 0) {
-      bottomNav.style.transform = 'translateY(0)';
-      return;
-    }
-    
-    if (Math.abs(scrollTop - lastScrollTop) <= scrollThreshold) {
-      return;
-    }
+    // Kelola Popup elements
+    const kelolaToggle = document.getElementById("kelola-toggle");
+    const kelolaOverlay = document.getElementById("kelola-popup-overlay");
+    const kelolaMenu = document.getElementById("kelola-popup-menu");
+    const kelolaClose = document.getElementById("kelola-popup-close");
+    let isPopupOpen = false;
 
-    if (scrollTop > lastScrollTop) {
-      // Scrolling DOWN - Hide Nav (translate down by 150% to clear safe area)
-      bottomNav.style.transform = 'translateY(150%)';
-    } else {
-      // Scrolling UP - Show Nav
-      bottomNav.style.transform = 'translateY(0)';
-    }
-    
-    lastScrollTop = scrollTop;
-  }, { passive: true });
+    // Scroll handling for hiding bottom nav
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!bottomNav || isPopupOpen) return; // Don't hide nav if popup is open
+
+        const scrollTop =
+          window.pageYOffset || document.documentElement.scrollTop;
+
+        // Ignore bounce scrolling at the top
+        if (scrollTop <= 0) {
+          bottomNav.style.transform = "translateY(0)";
+          return;
+        }
+
+        if (Math.abs(scrollTop - lastScrollTop) <= scrollThreshold) {
+          return;
+        }
+
+        if (scrollTop > lastScrollTop) {
+          // Scrolling DOWN - Hide Nav (translate down by 150% to clear safe area)
+          bottomNav.style.transform = "translateY(150%)";
+        } else {
+          // Scrolling UP - Show Nav
+          bottomNav.style.transform = "translateY(0)";
+        }
+
+        lastScrollTop = scrollTop;
+      },
+      { passive: true },
+    );
+
+    // Popup Handling
+    const togglePopup = () => {
+      isPopupOpen = !isPopupOpen;
+      if (isPopupOpen) {
+        kelolaOverlay?.classList.remove("invisible", "opacity-0");
+        kelolaOverlay?.classList.add("visible", "opacity-100");
+
+        kelolaMenu?.classList.remove(
+          "invisible",
+          "translate-y-10",
+          "opacity-0",
+        );
+        kelolaMenu?.classList.add("visible", "translate-y-0", "opacity-100");
+      } else {
+        kelolaOverlay?.classList.remove("visible", "opacity-100");
+        kelolaOverlay?.classList.add("invisible", "opacity-0");
+
+        kelolaMenu?.classList.remove("visible", "translate-y-0", "opacity-100");
+        kelolaMenu?.classList.add("invisible", "translate-y-10", "opacity-0");
+      }
+    };
+
+    if (kelolaToggle) kelolaToggle.addEventListener("click", togglePopup);
+    if (kelolaOverlay) kelolaOverlay.addEventListener("click", togglePopup);
+    if (kelolaClose) kelolaClose.addEventListener("click", togglePopup);
+  };
+
+  // Run on first load
+  setupMobileNav();
+
+  // Setup again on Astro page transitions if SPA mode is used
+  document.addEventListener("astro:page-load", setupMobileNav);
 </script>
