@@ -10,11 +10,11 @@ const navItems = [
     icon: "account_balance_wallet",
     label: "Keuangan",
   },
-  { href: "/dashboard/users", icon: "people", label: "Pengguna" },
   {
     label: "Kelola",
     icon: "account_balance",
     subItems: [
+      { href: "/dashboard/users", icon: "people", label: "Pengguna" },
       {
         href: "/dashboard/kelola/withdraw",
         icon: "arrow_upward",
@@ -128,7 +128,7 @@ const navItems = [
         <div class="hidden xl:block h-6 w-px bg-border mx-1"></div>
 
         <!-- Desktop User Profile -->
-        <div class="hidden xl:flex items-center gap-3 cursor-pointer group">
+        <div class="hidden xl:flex items-center gap-3 cursor-pointer group relative">
           <img
             alt="Admin"
             class="w-10 h-10 rounded-full object-cover border-2 border-background shadow-sm"
@@ -139,9 +139,17 @@ const navItems = [
               class="text-sm font-semibold text-foreground group-hover:text-primary transition-colors"
               >Admin</span
             >
-            <span class="material-icons-round text-muted-foreground text-sm"
+            <span class="material-icons-round text-muted-foreground text-sm transition-transform duration-200 group-hover:rotate-180"
               >expand_more</span
             >
+          </div>
+          
+          <!-- Desktop Profile Dropdown -->
+          <div class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-40 bg-card rounded-2xl shadow-xl border border-border/50 origin-top opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden">
+            <button class="logout-btn w-full flex items-center justify-start gap-3 px-4 py-3 text-sm font-bold text-destructive hover:bg-destructive/10 transition-colors">
+              <span class="material-icons-round text-[18px]">logout</span>
+              Keluar
+            </button>
           </div>
         </div>
 
@@ -168,12 +176,12 @@ const navItems = [
           if (item.subItems) {
             const isActive = currentPath.startsWith("/dashboard/kelola");
             return (
-              <div class="flex flex-col gap-1">
-                <div
-                  class={`flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-all duration-200 ${
+              <details class="group flex flex-col gap-1">
+                <summary
+                  class={`flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium cursor-pointer list-none transition-all duration-200 [&::-webkit-details-marker]:hidden ${
                     isActive
                       ? "bg-foreground text-background shadow-md"
-                      : "text-muted-foreground bg-muted/30"
+                      : "text-muted-foreground bg-muted/30 hover:bg-muted/50"
                   }`}
                 >
                   <div class="flex items-center gap-3">
@@ -182,7 +190,10 @@ const navItems = [
                     </span>
                     {item.label}
                   </div>
-                </div>
+                  <span class="material-icons-round text-sm transition-transform duration-200 group-open:rotate-180">
+                    expand_more
+                  </span>
+                </summary>
                 <div class="flex flex-col mt-1 gap-1">
                   {item.subItems.map((sub) => {
                     const isSubActive = currentPath === sub.href;
@@ -205,7 +216,7 @@ const navItems = [
                     );
                   })}
                 </div>
-              </div>
+              </details>
             );
           }
 
@@ -232,20 +243,23 @@ const navItems = [
 
       <!-- Mobile Profile section -->
       <div
-        class="mt-2 pt-4 border-t border-border/50 flex items-center gap-3 px-2 cursor-pointer pb-2"
+        class="mt-2 pt-4 border-t border-border/50 flex flex-col gap-3 pb-2"
       >
-        <img
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuChgM8rh97pS0uxjFFb4I6sswBlmVv6fQk0YV7U8otxZ2_Ab4g9gWjF-O_6-8Ak-sxD8QmCtFpRpkNL60GOd1ecvBvs8B8t_THLkpboHOJEEliubY-G_wCXqUotsXedjZnVs1nV9L9sqTi4Nci9c9IxTjum-Tn8ps095-3wsnBHrQcb_d472XLQ-922t1j8yw00iraQsQ_YBcn12JLg_FX6Hfejr39IH1nc2Ool-ifmerLglQebrRuYW5i7uLwYmkHQnLvPgQVDz1vm"
-          alt="Admin"
-          class="w-10 h-10 rounded-full object-cover border-2 border-background shadow-sm"
-        />
-        <div class="flex flex-col">
-          <span class="text-sm font-semibold text-foreground">Admin</span>
-          <span class="text-xs text-muted-foreground">admin@boost.com</span>
+        <div class="flex items-center gap-3 px-4">
+            <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuChgM8rh97pS0uxjFFb4I6sswBlmVv6fQk0YV7U8otxZ2_Ab4g9gWjF-O_6-8Ak-sxD8QmCtFpRpkNL60GOd1ecvBvs8B8t_THLkpboHOJEEliubY-G_wCXqUotsXedjZnVs1nV9L9sqTi4Nci9c9IxTjum-Tn8ps095-3wsnBHrQcb_d472XLQ-922t1j8yw00iraQsQ_YBcn12JLg_FX6Hfejr39IH1nc2Ool-ifmerLglQebrRuYW5i7uLwYmkHQnLvPgQVDz1vm"
+            alt="Admin"
+            class="w-10 h-10 rounded-full object-cover border-2 border-background shadow-sm"
+            />
+            <div class="flex flex-col">
+            <span class="text-sm font-semibold text-foreground">Admin</span>
+            <span class="text-xs text-muted-foreground">admin@boost.com</span>
+            </div>
         </div>
-        <span class="material-icons-round text-muted-foreground ml-auto"
-          >chevron_right</span
-        >
+        <button class="logout-btn mx-4 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-destructive/10 text-destructive hover:bg-destructive/20 transition-colors text-sm font-bold">
+            <span class="material-icons-round text-[18px]">logout</span>
+            Keluar
+        </button>
       </div>
     </div>
   </nav>
@@ -276,6 +290,40 @@ const navItems = [
   // Run on first load
   setupMobileMenu();
 
+  const setupLogout = () => {
+    const logoutBtns = document.querySelectorAll('.logout-btn');
+    logoutBtns.forEach(btn => {
+      // Create clone to remove existing event listeners in case of re-run
+      const newBtn = btn.cloneNode(true) as HTMLElement;
+      if(btn.parentNode) {
+        btn.parentNode.replaceChild(newBtn, btn);
+      }
+      
+      newBtn.addEventListener('click', async () => {
+        try {
+          // Change text to loading state
+          const originalText = newBtn.innerHTML;
+          newBtn.innerHTML = '<span class="material-icons-round animate-spin text-[18px]">autorenew</span> Keluar...';
+          
+          const res = await fetch('/api/auth/logout', { method: 'POST' });
+          if (res.ok) {
+            window.location.href = '/login';
+          } else {
+            newBtn.innerHTML = originalText;
+            console.error('Logout failed');
+          }
+        } catch (e) {
+          console.error('Logout error', e);
+        }
+      });
+    });
+  };
+
+  setupLogout();
+
   // Setup again on Astro page transitions if SPA mode is used
-  document.addEventListener("astro:page-load", setupMobileMenu);
+  document.addEventListener("astro:page-load", () => {
+    setupMobileMenu();
+    setupLogout();
+  });
 </script>

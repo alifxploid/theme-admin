@@ -40,7 +40,7 @@ export default function UserTable({ users: initialUsers }: Props) {
 
   return (
     <>
-      <div className="bg-card rounded-3xl p-4 sm:p-6 shadow-soft w-full overflow-hidden border border-border/50">
+      <div className="bg-muted/50 rounded-2xl p-4 sm:p-6 w-full overflow-hidden transition-colors duration-300 hover:bg-muted/80">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6 w-full sm:w-auto">
             <h2 className="text-xl font-bold text-foreground">Daftar Pengguna</h2>

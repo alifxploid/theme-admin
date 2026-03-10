@@ -1,60 +1,24 @@
 import { useState } from "react";
 
-const depositActivities = [
-  {
-    id: "#DEP-9982",
-    title: "Top-Up Saldo",
-    category: "Advertiser: Andi Market",
-    amount: "Rp 150.000",
-    status: "SUCCESS",
-    time: "2H AGO",
-    icon: "arrowUp",
-  },
-  {
-    id: "#DEP-9978",
-    title: "Top-Up Saldo",
-    category: "Advertiser: Toko Budi",
-    amount: "Rp 500.000",
-    status: "PENDING",
-    time: "5H AGO",
-    icon: "arrowUp",
-  },
-  {
-    id: "#DEP-9965",
-    title: "Top-Up Saldo",
-    category: "Advertiser: Cici Shop",
-    amount: "Rp 25.000",
-    status: "SUCCESS",
-    time: "1D AGO",
-    icon: "arrowUp",
-  },
-];
+export interface ActivityItem {
+  id: string;
+  title: string;
+  category: string;
+  amount: string;
+  status: string;
+  time: string;
+  icon: "arrowUp" | "arrowDown";
+}
 
-const withdrawalActivities = [
-  {
-    id: "#WD-8841",
-    title: "Penarikan Dana",
-    category: "Publisher: Zaky Channel",
-    amount: "Rp 250.000",
-    status: "PENDING",
-    time: "1H AGO",
-    icon: "arrowDown",
-  },
-  {
-    id: "#WD-8839",
-    title: "Penarikan Dana",
-    category: "Publisher: Dedi Gamer",
-    amount: "Rp 50.000",
-    status: "SUCCESS",
-    time: "4H AGO",
-    icon: "arrowDown",
-  },
-];
+interface ActivityTableProps {
+  deposits: ActivityItem[];
+  withdrawals: ActivityItem[];
+}
 
-export function ActivityTable() {
+export function ActivityTable({ deposits, withdrawals }: ActivityTableProps) {
   const [activeTab, setActiveTab] = useState<"deposit" | "withdrawal">("deposit");
 
-  const activities = activeTab === "deposit" ? depositActivities : withdrawalActivities;
+  const activities = activeTab === "deposit" ? deposits : withdrawals;
 
   return (
     <div className="bg-muted/50 rounded-2xl p-4 sm:p-6 w-full overflow-hidden transition-colors duration-300 hover:bg-muted/80">

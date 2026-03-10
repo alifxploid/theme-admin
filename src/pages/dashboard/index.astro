@@ -4,14 +4,120 @@ import StatCard from "../../components/dashboard/StatCard.astro";
 import FinancialChart from "../../components/dashboard/FinancialChart.astro";
 import QuickActions from "../../components/dashboard/QuickActions.astro";
 import { ActivityTable } from "../../components/dashboard/ActivityTable.tsx";
+import db from "../../lib/db";
+import { formatDistanceToNow } from "date-fns";
+import { id } from "date-fns/locale";
+
+// Fetch Dashboard Aggregates
+const feeRow = await db("transactions")
+  .where({ type: "campaign_payment" })
+  .sum<{ total: number }>("amount as total")
+  .first();
+const feeAdmin = (Number(feeRow?.total || 0) * 0.1);
+
+const topUpRow = await db("transactions")
+  .where({ type: "top_up", status: "success" })
+  .sum<{ total: number }>("amount as total")
+  .first();
+const totalTopUp = Number(topUpRow?.total || 0);
+
+const withdrawRow = await db("withdrawals")
+  .where({ status: "approved" })
+  .sum<{ total: number }>("amount as total")
+  .first();
+const totalWithdraw = Number(withdrawRow?.total || 0);
+
+const usersRow = await db("users")
+  .where({ is_active: true })
+  .count<{ count: number }>("id as count")
+  .first();
+const activeUsers = Number(usersRow?.count || 0);
+
+const formatCurrency = (amount: number) => {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    minimumFractionDigits: 0,
+  }).format(amount || 0);
+};
+
+// Fetch Activity Data
+const recentDepositsRows = await db("transactions")
+  .join("users", "transactions.user_id", "=", "users.id")
+  .where({ type: "top_up" })
+  .select(
+    "transactions.id",
+    "transactions.amount",
+    "transactions.status",
+    "transactions.description",
+    "transactions.created_at",
+    "users.full_name",
+    "users.role"
+  )
+  .orderBy("transactions.created_at", "desc")
+  .limit(5);
+
+const recentWithdrawalsRows = await db("withdrawals")
+  .join("users", "withdrawals.publisher_id", "=", "users.id")
+  .select(
+    "withdrawals.id",
+    "withdrawals.amount",
+    "withdrawals.status",
+    "withdrawals.created_at",
+    "users.full_name",
+    "users.role"
+  )
+  .orderBy("withdrawals.created_at", "desc")
+  .limit(5);
+
+const formatTimeAgo = (date: Date | string) => {
+  if (!date) return "-";
+  return formatDistanceToNow(new Date(date), { addSuffix: true, locale: id });
+};
+
+const mapDeposits = recentDepositsRows.map((d) => ({
+  id: `#DEP-${d.id.toString().padStart(4, "0")}`,
+  title: d.description || "Top-Up Saldo",
+  category: `${d.role === "advertiser" ? "Adv:" : "User:"} ${d.full_name}`,
+  amount: formatCurrency(d.amount),
+  status: d.status.toUpperCase(),
+  time: formatTimeAgo(d.created_at),
+  icon: "arrowUp" as const,
+}));
+
+const mapWithdrawals = recentWithdrawalsRows.map((w) => ({
+  id: `#WD-${w.id.toString().padStart(4, "0")}`,
+  title: "Penarikan Dana",
+  category: `Pub: ${w.full_name}`,
+  amount: formatCurrency(w.amount),
+  status: w.status.toUpperCase(),
+  time: formatTimeAgo(w.created_at),
+  icon: "arrowDown" as const,
+}));
 ---
 
 <DashboardLayout title="Admin Dashboard | Boost">
-  <!-- Title & Search (mimicking theme.html title row) -->
-  <div
-    class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
+  <!-- Title & Search Section -->
+  <section
+    class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mt-2"
+    aria-labelledby="welcome-heading"
   >
-    <h1 class="text-2xl font-bold text-foreground">Dashboard</h1>
+    <div>
+      <h1
+        id="welcome-heading"
+        class="text-3xl sm:text-4xl font-bold text-foreground mb-2"
+      >
+        Ringkasan <span
+          class="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent"
+          >Dashboard</span
+        >
+      </h1>
+      <p
+        class="text-muted-foreground font-light text-base sm:text-lg max-w-2xl"
+      >
+        Pantau statistik utama, keuntungan, dan ringkasan aktivitas platform.
+      </p>
+    </div>
     <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
       <div class="relative flex-grow sm:flex-grow-0">
         <span
@@ -33,7 +139,7 @@ import { ActivityTable } from "../../components/dashboard/ActivityTable.tsx";
         </button>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- Top Dashboard Grid (Stats + Chart) -->
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-2">
@@ -41,8 +147,8 @@ import { ActivityTable } from "../../components/dashboard/ActivityTable.tsx";
     <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
       <StatCard
         title="Total Keuntungan (Fee)"
-        value="Rp 8,500,000"
-        trend="+15%"
+        value={formatCurrency(feeAdmin)}
+        trend="Estimasi 10%"
         trendType="up"
         colorClass="text-chart-2"
         iconName="money"
@@ -50,8 +156,8 @@ import { ActivityTable } from "../../components/dashboard/ActivityTable.tsx";
 
       <StatCard
         title="Total Top-Up Advertiser"
-        value="Rp 24,000,000"
-        trend="+5%"
+        value={formatCurrency(totalTopUp)}
+        trend="(Sukses)"
         trendType="up"
         colorClass="text-primary"
         iconName="wallet"
@@ -59,8 +165,8 @@ import { ActivityTable } from "../../components/dashboard/ActivityTable.tsx";
 
       <StatCard
         title="Penarikan Berhasil"
-        value="Rp 12,350,000"
-        trend=""
+        value={formatCurrency(totalWithdraw)}
+        trend="(Disetujui)"
         trendType="down"
         colorClass="text-destructive"
         iconName="arrowDown"
@@ -68,8 +174,8 @@ import { ActivityTable } from "../../components/dashboard/ActivityTable.tsx";
 
       <StatCard
         title="Total User Aktif"
-        value="1,245 User"
-        trend="+12%"
+        value={`${new Intl.NumberFormat("id-ID").format(activeUsers)} User`}
+        trend=""
         trendType="up"
         colorClass="text-chart-1"
         iconName="activity"
@@ -91,7 +197,7 @@ import { ActivityTable } from "../../components/dashboard/ActivityTable.tsx";
 
     <!-- Activity Table -->
     <div class="lg:col-span-8">
-      <ActivityTable client:load />
+      <ActivityTable client:load deposits={mapDeposits} withdrawals={mapWithdrawals} />
     </div>
   </div>
 </DashboardLayout>

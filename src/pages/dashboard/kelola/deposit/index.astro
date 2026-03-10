@@ -11,7 +11,7 @@ const deposits = await db("transactions")
         "transactions.id",
         "transactions.amount",
         "transactions.status",
-        "transactions.payment_method",
+        "transactions.description",
         "transactions.created_at",
         "transactions.proof_url",
         "users.full_name",
@@ -41,7 +41,7 @@ const totalAmount = deposits.reduce((sum, w) => sum + Number(w.amount || 0), 0);
 ---
 
 <DashboardLayout title="Data Deposit (Top Up) | Boost Admin">
-    <div class="max-w-7xl mx-auto flex flex-col gap-6 lg:gap-8 pb-10">
+    <div class="flex flex-col gap-6 lg:gap-8 pb-10">
         <!-- Hero Section -->
         <section class="mt-2" aria-labelledby="welcome-heading">
             <h1
@@ -63,7 +63,7 @@ const totalAmount = deposits.reduce((sum, w) => sum + Number(w.amount || 0), 0);
         <!-- Stats Row -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div
-                class="bg-card rounded-3xl p-6 shadow-soft border border-border/50 transition-transform hover:-translate-y-1"
+                class="bg-muted/50 rounded-2xl p-6 transition-all duration-300 hover:bg-muted/80 hover:-translate-y-1"
             >
                 <h3 class="text-sm font-bold text-muted-foreground mb-1">
                     Total Transaksi (Keseluruhan)
@@ -73,7 +73,7 @@ const totalAmount = deposits.reduce((sum, w) => sum + Number(w.amount || 0), 0);
                 </p>
             </div>
             <div
-                class="bg-card rounded-3xl p-6 shadow-soft border border-border/50 transition-transform hover:-translate-y-1"
+                class="bg-muted/50 rounded-2xl p-6 transition-all duration-300 hover:bg-muted/80 hover:-translate-y-1"
             >
                 <h3 class="text-sm font-bold text-muted-foreground mb-1">
                     Berhasil Diproses
@@ -83,7 +83,7 @@ const totalAmount = deposits.reduce((sum, w) => sum + Number(w.amount || 0), 0);
                 </p>
             </div>
             <div
-                class="bg-card rounded-3xl p-6 shadow-soft border border-border/50 transition-transform hover:-translate-y-1"
+                class="bg-muted/50 rounded-2xl p-6 transition-all duration-300 hover:bg-muted/80 hover:-translate-y-1"
             >
                 <h3 class="text-sm font-bold text-muted-foreground mb-1">
                     Total Rupiah IDR
@@ -96,7 +96,7 @@ const totalAmount = deposits.reduce((sum, w) => sum + Number(w.amount || 0), 0);
 
         <!-- Table -->
         <div
-            class="w-full bg-card rounded-3xl p-4 sm:p-6 shadow-soft overflow-hidden border border-border/50"
+            class="w-full bg-muted/50 rounded-2xl p-4 sm:p-6 overflow-hidden transition-colors duration-300 hover:bg-muted/80"
         >
             <div
                 class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6"
@@ -168,7 +168,7 @@ const totalAmount = deposits.reduce((sum, w) => sum + Number(w.amount || 0), 0);
                                             </span>
                                         </td>
                                         <td class="p-4 text-sm text-foreground font-medium capitalize">
-                                            {d.payment_method}
+                                            {d.description}
                                         </td>
                                         <td class="p-4 text-sm font-bold text-foreground">
                                             {formatCurrency(d.amount)}

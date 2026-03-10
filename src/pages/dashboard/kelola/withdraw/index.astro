@@ -4,23 +4,18 @@ import db from "../../../../lib/db";
 
 // Fetch withdraw requests from database
 const withdraws = await db("withdrawals")
-    .join(
-        "publisher_accounts",
-        "withdrawals.publisher_account_id",
-        "=",
-        "publisher_accounts.id",
-    )
     .select(
-        "withdrawals.id",
-        "withdrawals.amount",
-        "withdrawals.status",
-        "withdrawals.processed_at",
-        "withdrawals.created_at",
-        "publisher_accounts.bank_name",
-        "publisher_accounts.account_number",
-        "publisher_accounts.account_name",
+        "id",
+        "publisher_id",
+        "amount",
+        "status",
+        "bank_name",
+        "account_number",
+        "account_name",
+        "created_at",
+        "updated_at"
     )
-    .orderBy("withdrawals.created_at", "desc")
+    .orderBy("created_at", "desc")
     .limit(50); // Get latest 50 for admin
 
 const formatCurrency = (amount: number) => {
@@ -47,7 +42,7 @@ const totalAmount = withdraws.reduce(
 ---
 
 <DashboardLayout title="Data Penarikan (Withdraw) | Boost Admin">
-    <div class="max-w-7xl mx-auto flex flex-col gap-6 lg:gap-8 pb-10">
+    <div class="flex flex-col gap-6 lg:gap-8 pb-10">
         <!-- Hero Section -->
         <section class="mt-2" aria-labelledby="welcome-heading">
             <h1
@@ -69,7 +64,7 @@ const totalAmount = withdraws.reduce(
         <!-- Stats Row -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div
-                class="bg-card rounded-3xl p-6 shadow-soft border border-border/50 transition-transform hover:-translate-y-1"
+                class="bg-muted/50 rounded-2xl p-6 transition-all duration-300 hover:bg-muted/80 hover:-translate-y-1"
             >
                 <h3 class="text-sm font-bold text-muted-foreground mb-1">
                     Total Pengajuan (Keseluruhan)
@@ -79,7 +74,7 @@ const totalAmount = withdraws.reduce(
                 </p>
             </div>
             <div
-                class="bg-card rounded-3xl p-6 shadow-soft border border-border/50 transition-transform hover:-translate-y-1"
+                class="bg-muted/50 rounded-2xl p-6 transition-all duration-300 hover:bg-muted/80 hover:-translate-y-1"
             >
                 <h3 class="text-sm font-bold text-muted-foreground mb-1">
                     Menunggu Diproses
@@ -87,7 +82,7 @@ const totalAmount = withdraws.reduce(
                 <p class="text-2xl font-black text-orange-500">{activeCount}</p>
             </div>
             <div
-                class="bg-card rounded-3xl p-6 shadow-soft border border-border/50 transition-transform hover:-translate-y-1"
+                class="bg-muted/50 rounded-2xl p-6 transition-all duration-300 hover:bg-muted/80 hover:-translate-y-1"
             >
                 <h3 class="text-sm font-bold text-muted-foreground mb-1">
                     Total Rupiah IDR
@@ -100,7 +95,7 @@ const totalAmount = withdraws.reduce(
 
         <!-- Table -->
         <div
-            class="w-full bg-card rounded-3xl p-4 sm:p-6 shadow-soft overflow-hidden border border-border/50"
+            class="w-full bg-muted/50 rounded-2xl p-4 sm:p-6 overflow-hidden transition-colors duration-300 hover:bg-muted/80"
         >
             <div
                 class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6"
@@ -169,16 +164,16 @@ const totalAmount = withdraws.reduce(
                                             {w.account_name}
                                         </td>
                                         <td class="p-4 text-sm text-muted-foreground font-medium">
-                                            <br />
+                                            {w.bank_name} <br />
                                             {w.account_number}
                                         </td>
                                         <td class="p-4 text-sm font-bold text-foreground">
                                             {formatCurrency(w.amount)}
                                         </td>
                                         <td class="p-4 text-sm">
-                                            {w.status === "completed" ? (
+                                            {w.status === "approved" ? (
                                                 <span class="bg-green-500/10 text-green-600 dark:text-green-400 px-3 py-1 rounded-full text-xs font-bold border border-green-500/20">
-                                                    Selesai
+                                                    Disetujui
                                                 </span>
                                             ) : w.status === "pending" ? (
                                                 <span class="bg-orange-500/10 text-orange-600 dark:text-orange-400 px-3 py-1 rounded-full text-xs font-bold border border-orange-500/20">
