@@ -1,0 +1,57 @@
+---
+---
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- Saldo Keseluruhan -->
+  <div class="bg-card rounded-[1.75rem] p-4 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.05)] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
+    <div>
+      <h3 class="text-sm font-medium text-muted-foreground mb-2">Total Saldo Terkumpul</h3>
+      <p class="text-4xl font-bold text-foreground">Rp 12.450.000</p>
+    </div>
+    <div class="mt-6 flex gap-3">
+      <button class="bg-primary/10 text-primary hover:bg-primary/20 px-4 py-2 rounded-full text-sm font-medium transition-colors">
+        Riwayat Transaksi
+      </button>
+      <button class="bg-secondary text-secondary-foreground hover:bg-secondary/80 px-4 py-2 rounded-full text-sm font-medium transition-colors">
+        Tarik Dana
+      </button>
+    </div>
+  </div>
+
+  <!-- Permintaan Withdraw Pending -->
+  <div class="bg-card rounded-[1.75rem] p-4 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.05)] transition-transform duration-200 hover:-translate-y-1">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-bold text-foreground">Withdraw Request</h3>
+      <span class="bg-orange-500/10 text-orange-500 text-xs font-bold px-2.5 py-1 rounded-full">3 Pending</span>
+    </div>
+    <div class="flex flex-col gap-3">
+      <!-- Item -->
+      <div class="flex justify-between items-center p-3 rounded-2xl border border-border/50 hover:bg-muted/30 transition-colors">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">A</div>
+          <div>
+            <p class="text-sm font-bold text-foreground">Andi Setiawan</p>
+            <p class="text-xs text-muted-foreground">BCA • 1234567890</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="text-sm font-bold text-foreground">Rp 150.000</p>
+          <button class="text-xs text-primary hover:underline font-medium mt-1">Proses</button>
+        </div>
+      </div>
+      <!-- Item -->
+      <div class="flex justify-between items-center p-3 rounded-2xl border border-border/50 hover:bg-muted/30 transition-colors">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold">R</div>
+          <div>
+            <p class="text-sm font-bold text-foreground">Rina Melati</p>
+            <p class="text-xs text-muted-foreground">Mandiri • 0987654321</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="text-sm font-bold text-foreground">Rp 300.000</p>
+          <button class="text-xs text-primary hover:underline font-medium mt-1">Proses</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+---
+import DashboardLayout from "../../../layouts/DashboardLayout.astro";
+import Header from "../../../components/dashboard/Header.astro";
+import StatCard from "../../../components/dashboard/StatCard.astro";
+import FinancialChart from "../../../components/dashboard/FinancialChart.astro";
+import QuickActions from "../../../components/dashboard/QuickActions.astro";
+import SettingsForm from "../../../components/dashboard/settings/SettingsForm.astro";
+---
+
+<DashboardLayout title="Pengaturan Sistem | Boost Admin">
+  <div class="max-w-7xl mx-auto flex flex-col gap-6 lg:gap-8 pb-10">
+    <!-- Top Navigation / Header -->
+    <Header />
+
+    <!-- Hero Section -->
+    <section class="mt-2" aria-labelledby="welcome-heading">
+      <h1
+        id="welcome-heading"
+        class="text-3xl sm:text-4xl font-bold text-foreground mb-2"
+      >
+        Pengaturan <span
+          class="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent"
+          >Sistem</span
+        >
+      </h1>
+      <p
+        class="text-muted-foreground font-light text-base sm:text-lg max-w-2xl"
+      >
+        Kelola preferensi admin, pengaturan fee transaksi, dan mode pemeliharaan
+        (maintenance).
+      </p>
+    </section>
+
+    <!-- Top Dashboard Grid (Stats + Chart) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-2">
+      <!-- Left Column: Stats -->
+      <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <StatCard
+          title="Admin Aktif"
+          value="3 Admin"
+          trend=""
+          trendType="up"
+          colorClass="text-primary"
+          iconName="activity"
+        />
+
+        <StatCard
+          title="Status Sistem"
+          value="Online"
+          trend="Stabil"
+          trendType="up"
+          colorClass="text-chart-2"
+          iconName="activity"
+        />
+
+        <StatCard
+          title="Backup Terakhir"
+          value="2 Jam Lalu"
+          trend="Success"
+          trendType="up"
+          colorClass="text-chart-1"
+          iconName="wallet"
+        />
+
+        <StatCard
+          title="Sisa Storage"
+          value="45 GB"
+          trend="-1 GB"
+          trendType="down"
+          colorClass="text-destructive"
+          iconName="arrowDown"
+        />
+      </div>
+
+      <!-- Right Column: Visualization -->
+      <div class="lg:col-span-1 lg:row-span-2 h-full min-h-[350px]">
+        <FinancialChart />
+      </div>
+    </div>
+
+    <!-- Bottom Dashboard Grid (Quick Actions + Main Content) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Quick Action Center -->
+      <div class="lg:col-span-1">
+        <QuickActions />
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="lg:col-span-2">
+        <SettingsForm />
+      </div>
+    </div>
+  </div>
+</DashboardLayout>

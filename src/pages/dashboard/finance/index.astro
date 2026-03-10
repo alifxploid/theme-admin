@@ -1,0 +1,87 @@
+---
+import DashboardLayout from "../../../layouts/DashboardLayout.astro";
+import Header from "../../../components/dashboard/Header.astro";
+import StatCard from "../../../components/dashboard/StatCard.astro";
+import FinancialChart from "../../../components/dashboard/FinancialChart.astro";
+import QuickActions from "../../../components/dashboard/QuickActions.astro";
+import FinanceOverview from "../../../components/dashboard/finance/FinanceOverview.astro";
+---
+
+<DashboardLayout title="Ringkasan Keuangan | Boost Admin">
+  <div class="max-w-7xl mx-auto flex flex-col gap-6 lg:gap-8 pb-10">
+    
+    <!-- Top Navigation / Header -->
+    <Header />
+
+    <!-- Hero Section -->
+    <section class="mt-2" aria-labelledby="welcome-heading">
+      <h1 id="welcome-heading" class="text-3xl sm:text-4xl font-bold text-foreground mb-2">
+        Ringkasan <span class="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">Keuangan</span>
+      </h1>
+      <p class="text-muted-foreground font-light text-base sm:text-lg max-w-2xl">
+        Pantau aliran dana masuk, pergerakan keuntungan platform, serta kelola antrean riwayat withdraw Publisher.
+      </p>
+    </section>
+
+    <!-- Top Dashboard Grid (Stats + Chart) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-2">
+      <!-- Left Column: Stats -->
+      <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <StatCard
+          title="Pendapatan (Fee Admin)"
+          value="Rp 18,500,000"
+          trend="+15%"
+          trendType="up"
+          colorClass="text-chart-2"
+          iconName="money"
+        />
+        
+        <StatCard
+          title="Total Top-Up Hari Ini"
+          value="Rp 4,000,000"
+          trend="+5%"
+          trendType="up"
+          colorClass="text-primary"
+          iconName="wallet"
+        />
+        
+        <StatCard
+          title="Withdraw Menunggu"
+          value="Rp 12,350,000"
+          trend=""
+          trendType="down"
+          colorClass="text-destructive"
+          iconName="arrowDown"
+        />
+        
+        <StatCard
+          title="Total Transaksi (Bulan Ini)"
+          value="1,245 Transaksi"
+          trend="+12%"
+          trendType="up"
+          colorClass="text-chart-1"
+          iconName="activity"
+        />
+      </div>
+
+      <!-- Right Column: Visualization -->
+      <div class="lg:col-span-1 lg:row-span-2 h-full min-h-[350px]">
+        <FinancialChart />
+      </div>
+    </div>
+
+    <!-- Bottom Dashboard Grid (Quick Actions + Main Content) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Quick Action Center -->
+      <div class="lg:col-span-1">
+        <QuickActions />
+      </div>
+
+      <!-- Overview Grid -->
+      <div class="lg:col-span-2">
+        <FinanceOverview />
+      </div>
+    </div>
+    
+  </div>
+</DashboardLayout>

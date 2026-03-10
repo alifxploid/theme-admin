@@ -1,0 +1,94 @@
+---
+import DashboardLayout from "../../../layouts/DashboardLayout.astro";
+import Header from "../../../components/dashboard/Header.astro";
+import StatCard from "../../../components/dashboard/StatCard.astro";
+import FinancialChart from "../../../components/dashboard/FinancialChart.astro";
+import QuickActions from "../../../components/dashboard/QuickActions.astro";
+import CampaignList from "../../../components/dashboard/campaigns/CampaignList.astro";
+---
+
+<DashboardLayout title="Manajemen Campaign | Boost Admin">
+  <div class="max-w-7xl mx-auto flex flex-col gap-6 lg:gap-8 pb-10">
+    <!-- Top Navigation / Header -->
+    <Header />
+
+    <!-- Hero Section -->
+    <section class="mt-2" aria-labelledby="welcome-heading">
+      <h1
+        id="welcome-heading"
+        class="text-3xl sm:text-4xl font-bold text-foreground mb-2"
+      >
+        Manajemen <span
+          class="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent"
+          >Campaign</span
+        >
+      </h1>
+      <p
+        class="text-muted-foreground font-light text-base sm:text-lg max-w-2xl"
+      >
+        Kelola dan pantau seluruh aktivitas pemasaran, persetujuan pengiklan,
+        dan status penyelesaian publisher secara real-time.
+      </p>
+    </section>
+
+    <!-- Top Dashboard Grid (Stats + Chart) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-2">
+      <!-- Left Column: Stats -->
+      <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <StatCard
+          title="Campaign Aktif"
+          value="45 Campaign"
+          trend="+12%"
+          trendType="up"
+          colorClass="text-chart-2"
+          iconName="activity"
+        />
+
+        <StatCard
+          title="Total Budget Advertiser"
+          value="Rp 8,500,000"
+          trend="+5%"
+          trendType="up"
+          colorClass="text-primary"
+          iconName="wallet"
+        />
+
+        <StatCard
+          title="Campaign Selesai"
+          value="120 Campaign"
+          trend=""
+          trendType="down"
+          colorClass="text-chart-1"
+          iconName="money"
+        />
+
+        <StatCard
+          title="Menunggu Persetujuan"
+          value="12 Campaign"
+          trend="-2%"
+          trendType="down"
+          colorClass="text-destructive"
+          iconName="arrowDown"
+        />
+      </div>
+
+      <!-- Right Column: Visualization -->
+      <div class="lg:col-span-1 lg:row-span-2 h-full min-h-[350px]">
+        <FinancialChart />
+      </div>
+    </div>
+
+    <!-- Bottom Dashboard Grid (Quick Actions + Main Content) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Quick Action Center -->
+      <div class="lg:col-span-1">
+        <QuickActions />
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="lg:col-span-2">
+        <CampaignList />
+      </div>
+    </div>
+  </div>
+</DashboardLayout>

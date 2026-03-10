@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import { Mail, Lock, LogIn, ArrowRight } from "lucide-react";
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   const envPath = import.meta.env.ADMIN_LOGIN_PATH || "auth/admin/login";
   // Membersihkan slash di awal dan akhir untuk path params
@@ -140,21 +142,45 @@ export async function getStaticPaths() {
 </Layout>
 
 <script>
-  const form = document.getElementById("login-form");
+  const form = document.getElementById("login-form") as HTMLFormElement;
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const button = form.querySelector('button[type="submit"]');
 
+      const formData = new FormData(form);
+      const email = formData.get("email");
+      const password = formData.get("password");
+
       if (button) {
+        const originalContent = button.innerHTML;
         button.innerHTML =
           '<span class="flex items-center gap-2">Signing in... <div class="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div></span>';
         button.classList.add("opacity-90", "pointer-events-none");
 
-        setTimeout(() => {
-          // Akan diganti dengan logic autentikasi ke /dashboard
-          window.location.href = "/dashboard";
-        }, 1500);
+        try {
+          const response = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email, password }),
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            window.location.href = "/admin/dashboard";
+          } else {
+            alert("Error: " + (result.error || "Login Failed"));
+            button.innerHTML = originalContent;
+            button.classList.remove("opacity-90", "pointer-events-none");
+          }
+        } catch (err) {
+          alert("Network or Server error");
+          button.innerHTML = originalContent;
+          button.classList.remove("opacity-90", "pointer-events-none");
+        }
       }
     });
   }
